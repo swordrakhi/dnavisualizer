@@ -1,0 +1,17 @@
+src(
+
+App.js                       
+index.js                     
+styles
+
+components(
+DnaInput.js             
+DnaVisualizer.js        
+MutationSimulator.js
+TumorVisualizer.js 
+ParameterControls.js   
+StatisticsPanel.js      
+EducationalInfo.js       
+Header.js
+)
+)
