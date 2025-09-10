@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+}
+
+header {
+    height: 90px;
+    background-color: #21222A;
+    padding: 30px 25px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+nav > img {
+    width: 40px;
+    margin-right: 10px;
+}
+
+nav > span {
+    color: #eaf5f8;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
