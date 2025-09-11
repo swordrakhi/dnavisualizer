@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import Header from './components/Header.jsx'
+import DnaInput from './components/DnaInput.jsx'
 /*import App from './components/App.jsx'*/
 /*
 import Header from './components/Header.jsx'
@@ -15,6 +16,6 @@ import TumorVisualizer from './components/TumorVisualizer.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Header />
+    <DnaInput />
   </StrictMode>,
 )

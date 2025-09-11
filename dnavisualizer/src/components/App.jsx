@@ -8,7 +8,7 @@ import StatisticsPanel from "./StatisticsPanel";
 import TumorVisualizer from "./TumorVisualizer";
 import "../App.css";
 
-function App() {
+export default function App() {
   const [dnaSequence, setDnaSequence] = useState("");
 
   return (
@@ -31,5 +31,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
