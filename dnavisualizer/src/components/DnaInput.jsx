@@ -1,8 +1,13 @@
 import React from 'react';
 import { useState } from 'react';
 import { SeqViz } from "seqviz";
-import React, { useState } from 'react';
-import './DnaInput.css';
+import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
+
+const DnaInput = ({ onSequenceLoaded }) => {
+  const [inputMethod, setInputMethod] = useState('text');
+  const [textInput, setTextInput] = useState('');
+  const [error, setError] = useState('');
+
 
   return (
     <div className="dna-input-container">
@@ -41,19 +46,12 @@ import './DnaInput.css';
             onChange={handleFileUpload}
             className="file-input"
           />
-          <p className="file-info">Accepted formats: .txt, .fasta</p>
+          <p className="file-info">Accepted formats: .txt</p>
         </div>
       )}
 
       {error && <div className="error-message">{error}</div>}
     </div>
   );
-
+};
 export default DnaInput;
-/*export default () => (
-  <SeqViz
-    name="J23100"
-    seq="TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC"
-    annotations={[{ name: "promoter", start: 0, end: 34, direction: 1, color: "blue" }]}
-  />
-);*/
