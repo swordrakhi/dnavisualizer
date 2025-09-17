@@ -1,7 +1,17 @@
-import { createRoot } from "react-dom/client"
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { SeqViz } from "seqviz"
 import './index.css'
-import Index from "./Index"
-import { StrictMode } from "react"
+import DnaInput from "./components/DnaInput"
+import Header from './components/Header'
+import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
+import DnaVisualizer from './components/DnaVisualizer'
 const root = createRoot(document.getElementById("root"))
-root.render(<StrictMode>
-<Index /></StrictMode>)
+const [sequence, setSequence] = useState('')
+root.render(<>
+    <Header />
+    <DnaInput onSequenceLoaded={(sequence) => {
+      setSequence(sequence)
+    }}  />
+    <DnaVisualizer sequence={sequence}/>
+    </>)
