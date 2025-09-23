@@ -2,8 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SeqViz } from "seqviz"
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
-const DnaVisualizer = (sequence) => {
-    const displaySequence = sequence || 'tcgcgcgtttcggtgatgacggtgaaaacctctgacacatgcatgagacgctcgcgcgtttcggtgatgacggtgaaaacct'
+const DnaVisualizer = ({ sequence }) => {
+  const displaySequence = sequence || 'tcgcgcgtttcggtgatgacggtgaaaacctctgacacatgcatgagacgctcgcgcgtttcggtgatgacggtgaaaacct'
     return (
         <div className='seqviz-wrapper'>
         <div className='seqviz-container'>

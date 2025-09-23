@@ -5,13 +5,23 @@ import './index.css'
 import DnaInput from "./components/DnaInput"
 import Header from './components/Header'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
+import React, { useState } from 'react';
 import DnaVisualizer from './components/DnaVisualizer'
-const root = createRoot(document.getElementById("root"))
-const [sequence, setSequence] = useState('')
-root.render(<>
-    <Header />
-    <DnaInput onSequenceLoaded={(sequence) => {
-      setSequence(sequence)
-    }}  />
-    <DnaVisualizer sequence={sequence}/>
-    </>)
+const root = createRoot(document.getElementById("root")) 
+
+const App = () => {
+  const [sequence, setSequence] = useState('')
+  return (
+    <>
+      <Header />
+      <DnaInput onSequenceLoaded={(newSequence) => {
+        setSequence(newSequence)
+      }} />
+      <DnaVisualizer sequence={sequence} />
+    </>
+  )
+}
+
+root.render(
+    <App />
+)

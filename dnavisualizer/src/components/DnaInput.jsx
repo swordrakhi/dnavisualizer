@@ -4,7 +4,19 @@ import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 const DnaInput = ({ onSequenceLoaded }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
-
+  const randomSeq = () => {
+    console.log('Generating random sequence...');
+    const length = 85;
+    const nucleotides = ['A', 'T', 'C', 'G'];
+    let randomSequence = '';
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * nucleotides.length);
+      randomSequence += nucleotides[randomIndex];
+    }
+    setTextInput(randomSequence);
+    setError('');
+    onSequenceLoaded(randomSequence);
+  }
   const validateDnaSequence = (sequence) => {
     const validNucleotides = /^[ATCG]+$/i;
     return validNucleotides.test(sequence);
@@ -36,7 +48,8 @@ const DnaInput = ({ onSequenceLoaded }) => {
           placeholder="Enter DNA sequence (A, T, C, G)"
           rows="4"
         />
-        <button type="submit">Submit Sequence</button>
+        <button className='random' type='button'  onClick={randomSeq}>Random DNA Sequence</button>
+        <button type="submit" className='submitSeq'>Submit Sequence</button>
       </form>
 
       {error && <div className="error-message">{error}</div>}
