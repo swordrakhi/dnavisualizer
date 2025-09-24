@@ -4,10 +4,11 @@ import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 const DnaInput = ({ onSequenceLoaded }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
+
   const randomSeq = () => {
     console.log('Generating random sequence...');
-    const length = 85;
-    const nucleotides = ['A', 'T', 'C', 'G'];
+    const length = 1000;
+    const nucleotides = ['a', 't', 'c', 'g'];
     let randomSequence = '';
     for (let i = 0; i < length; i++) {
       const randomIndex = Math.floor(Math.random() * nucleotides.length);
@@ -15,12 +16,14 @@ const DnaInput = ({ onSequenceLoaded }) => {
     }
     setTextInput(randomSequence);
     setError('');
-    onSequenceLoaded(randomSequence);
+    /*onSequenceLoaded(randomSequence);*/
   }
+
   const validateDnaSequence = (sequence) => {
     const validNucleotides = /^[ATCG]+$/i;
     return validNucleotides.test(sequence);
   };
+
   const handleTextSubmit = (e) => {
     e.preventDefault();
     if (!textInput) {

@@ -14,9 +14,11 @@ const App = () => {
   return (
     <>
       <Header />
+      <div>
       <DnaInput onSequenceLoaded={(newSequence) => {
         setSequence(newSequence)
       }} />
+      </div>
       <DnaVisualizer sequence={sequence} />
     </>
   )
