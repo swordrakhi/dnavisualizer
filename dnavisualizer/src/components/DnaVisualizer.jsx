@@ -6,17 +6,19 @@ const DnaVisualizer = ({ sequence }) => {
   const displaySequence = sequence || 'tcgcgcgtttcggtgatgacggtgaaaacctctgacacatgcatgagacgctcgcgcgtttcggtgatgacggtgaaaacct'
   const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
   
-    return (
-        <div className='seqviz-wrapper'>
-        <div className='seqviz-container'>
+  return (
+    <div className='seqviz-wrapper'>
+      <div className='seqviz-container'>
         <h2>DNA Sequence Visualization</h2>
-      <SeqViz 
+        <div className='seqviz-content'>
+          <SeqViz 
             name='New Strand' 
             seq={displaySequence}
             viewer="both"
             style={{ 
               height: "500px", 
-              width: "100%" 
+              width: "100%",
+              overflow: "hidden"
             }}
             options={{
               viewer: {
@@ -24,31 +26,29 @@ const DnaVisualizer = ({ sequence }) => {
                 zoomLevel: 0.8,
               },
               base: {
-                color: "#2B88D9",
+                color: "#e2e8f0",
                 thickness: 1.5,
               },
               highlight: {
-                color: "#FFE4B5",
+                color: "#3b82f6",
               },
               showAxis: true,
               showIndex: true,
               showComplement: true,
               rotateOnScroll: false,
-        
+              backbone: {
+                color: "#94a3b8",
+              },
+              selection: {
+                color: "#3b82f6",
+              },
             }} 
             annotations={dynamicAnnotations} 
-            /*primers={[
-              { start: 3, end: 25, name: "LacZ Forward Primer", direction: 1 },
-              { start: 14, end: 58, name: "LacZ Reverse Primer", direction: -1, color: "#FAA887" },
-            ]}
-            translations={[
-              { start: 0, end: 20, direction: 1, name: "ORF 1", color: "#FAA887" }, 
-              { start: 31, end: 52, direction: -1, name: "ORF 2" },
-            ]}*/
           />
-</div>
-</div>
-      );
-    }
+        </div>
+      </div>
+    </div>
+  );
+}
 
-    export default DnaVisualizer;
+export default DnaVisualizer;

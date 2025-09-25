@@ -1,8 +1,20 @@
+:root {
+  --background-dark: #1a1b1e;
+  --surface-dark: #2c2d30;
+  --primary-dark: #3b82f6;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent: #60a5fa;
+  --error: #ef4444;
+  --success: #22c55e;
+}
+
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #f8f9fa;
+  background: #1a1b1e;
+  color: #e2e8f0;
 }
 
 main {
@@ -16,8 +28,9 @@ main {
 .input-section,
 .visualization-section,
 .stats-section {
-  background: #fff;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  background: #2c2d30;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }

@@ -12,7 +12,7 @@ const root = createRoot(document.getElementById("root"))
 const App = () => {
   const [sequence, setSequence] = useState('')
   return (
-    <>
+    <div style={{backgroundColor: '#1a1b1e' }}>
       <Header />
       <div>
       <DnaInput onSequenceLoaded={(newSequence) => {
@@ -20,7 +20,7 @@ const App = () => {
       }} />
       </div>
       <DnaVisualizer sequence={sequence} />
-    </>
+    </div>
   )
 }
 
