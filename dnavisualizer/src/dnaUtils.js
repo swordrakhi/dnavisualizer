@@ -22,16 +22,17 @@ export const findDnaPatterns = (sequence) => {
   let annotations = [];
 
   for (const [patternName, regex] of Object.entries(patterns)) {
-    let match;
-    while ((match = regex.exec(sequence)) !== null) {
-      annotations.push({
+    for(let ind=0;ind<sequence.length;ind+=3){
+      if(sequence.substring(ind,ind+3).match(regex)){
+        annotations.push({
         name: patternName.replace(/_/g, ' '),
-        start: match.index,
-        end: match.index + match[0].length - 1,
+        start: ind+1,
+        end: ind+4,
         direction: 1,
         color: getPatternColor(patternName),
         type: getPatternType(patternName)
-      });
+        });
+      }
     }
   }
 

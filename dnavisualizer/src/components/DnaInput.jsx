@@ -5,18 +5,42 @@ const DnaInput = ({ onSequenceLoaded }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
 
+  const validCodons = [
+    'GCT', 'GCC', 'GCA', 'GCG', // Alanine
+    'CGT', 'CGC', 'CGA', 'CGG', 'AGA', 'AGG', // Arginine
+    'AAT', 'AAC', // Asparagine
+    'GAT', 'GAC', // Aspartic acid
+    'TGT', 'TGC', // Cysteine
+    'CAA', 'CAG', // Glutamine
+    'GAA', 'GAG', // Glutamic acid
+    'GGT', 'GGC', 'GGA', 'GGG', // Glycine
+    'CAT', 'CAC', // Histidine
+    'ATT', 'ATC', 'ATA', // Isoleucine
+    'CTT', 'CTC', 'CTA', 'CTG', 'TTA', 'TTG', // Leucine
+    'AAA', 'AAG', // Lysine
+    'TTT', 'TTC', // Phenylalanine
+    'CCT', 'CCC', 'CCA', 'CCG', // Proline
+    'TCT', 'TCC', 'TCA', 'TCG', 'AGT', 'AGC', // Serine
+    'ACT', 'ACC', 'ACA', 'ACG', // Threonine
+    'TGG', // Tryptophan
+    'TAT', 'TAC', // Tyrosine
+    'GTT', 'GTC', 'GTA', 'GTG' // Valine
+  ];
+
+  const stopCodons = ['TAA', 'TAG', 'TGA'];
+
   const randomSeq = () => {
-    console.log('Generating random sequence...');
-    const length = 1000;
-    const nucleotides = ['a', 't', 'c', 'g'];
-    let randomSequence = '';
-    for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * nucleotides.length);
-      randomSequence += nucleotides[randomIndex];
+    let sequence = 'ATG';
+    const numberOfCodons = 331;
+    for (let i = 0; i < numberOfCodons; i++) {
+      const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
+      sequence += randomCodon;
     }
-    setTextInput(randomSequence);
+    const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
+    sequence += stopCodon;
+    
+    setTextInput(sequence);
     setError('');
-    /*onSequenceLoaded(randomSequence);*/
   }
 
   const validateDnaSequence = (sequence) => {
