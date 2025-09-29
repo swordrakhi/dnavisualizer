@@ -9,7 +9,7 @@ const DnaInput = ({ onSequenceLoaded }) => {
     'GCT', 'GCC', 'GCA', 'GCG', // Alanine
     'CGT', 'CGC', 'CGA', 'CGG', 'AGA', 'AGG', // Arginine
     'AAT', 'AAC', // Asparagine
-    'GAT', 'GAC', // Aspartic acid
+    'GAT', 'GAC', // Aspartic acide
     'TGT', 'TGC', // Cysteine
     'CAA', 'CAG', // Glutamine
     'GAA', 'GAG', // Glutamic acid

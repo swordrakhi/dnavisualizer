@@ -1,16 +1,43 @@
 import { SeqViz } from "seqviz"
+import { useState, useEffect } from 'react'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import { findDnaPatterns } from '/workspaces/dnavisualizer/dnavisualizer/src/dnaUtils.js'
 
 const DnaVisualizer = ({ sequence }) => {
+  const [dynamicAnnotations, setAnnotations] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
   const displaySequence = sequence || 'taccataagcttcgtacccttaggtctctcgcgttttgatggcgctgacaagtcagtactttgagcatgcgatcgatactggccgcgagaagtgtcctagactagtactggatgccagtggtcacgatacaaagctggcgttttcagtagcgccttaccgaaggataaaagttcaccacggagcaggcaactacctcggaggtccggggcaccctagacgctcagaggacagagcgatacacacggccctgattcgtttccggacgggttcccgacccggcctctctgtcggggttgggcttgtatgtaagtccgacataatcttgccaagtatgtagccggcctctgctttcaacaccacatttaatgtctgcaatatgtgatttttgcgtcgtgtcaacgctttgttaggcacgtctcgacataagtacccctccctataaaatattgtcaagggtctgacgccaccgcccacaaggccgtcattgcgaaggcgactatccagatcttatcttaagacaatgcgaccatctcttaattgatctgtgctagggcgtctagtaaaagactatgctggcagtaacgtgtcgcggaacctacatcgcttaagaacacacaccctctgtctactgcggatgacctcaaccgctagggtagtcggatgataacctgacaacgacgtttgctcgaaggaacaaagcatagacccggcagaaaaacgatggccttaccgcctagggcgtaaatcgtggcacagacagcaaaatcacgaaggatatatggttcccccagtacgggaacgcatcactcaagcacctacttagagacatccttgaagcgttcgttcaggggaccatgtaaatgccggtagctgcactgcagattacgtcggatctagcacagttttgccggtctgataaccttgaagctagtgagtgaatcaacttcattatggtggatgcataccgaagggctcgttccctgatgcgtcagtattctt'
-  const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
+  //const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
   
+    useEffect(() => {
+    const analyzeSequence = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase());
+        setAnnotations(aiAnnotations);
+      } catch (err) {
+        setError('Failed to analyze sequence');
+        console.error(err);
+      } /*finally {
+        setIsLoading(false);
+      }*/
+    };
+
+    analyzeSequence();
+  }, [displaySequence]);
+
   return (
     <div className='seqviz-wrapper'>
       <div className='seqviz-container'>
         <h2>DNA Sequence Visualization</h2>
         <div className='seqviz-content'>
+          {isLoading ? (
+            <div className="loading-message">Analyzing DNA sequence...</div>
+          ) : error ? (
+            <div className="error-message">{error}</div>
+          ) : (
           <SeqViz 
             name='New Strand' 
             seq={displaySequence}
@@ -45,6 +72,7 @@ const DnaVisualizer = ({ sequence }) => {
             }} 
             annotations={dynamicAnnotations} 
           />
+          )}
         </div>
       </div>
     </div>

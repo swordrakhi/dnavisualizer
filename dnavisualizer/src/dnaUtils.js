@@ -1,60 +1,70 @@
-export const findDnaPatterns = (sequence) => {
-  const patterns = {
-    
-    TATA_BOX: /TATA[AT]A[AT]/gi,
-    CAAT_BOX: /[CG]CAAT/gi,
-    GC_BOX: /GGGCGG/gi,
-    
-    
-    ENHANCER: /GTGG[AT]{4}[AG]/gi,
-    SILENCER: /CCCTC/gi,
-    
-  
-    START_CODON: /ATG/gi,
-    STOP_CODONS: /TAA|TAG|TGA/gi,
-    
-   
-    ECORI: /GAATTC/gi,
-    BAMHI: /GGATCC/gi,
-    HINDIII: /AAGCTT/gi
-  };
-
-  let annotations = [];
-
-  for (const [patternName, regex] of Object.entries(patterns)) {
-    for(let ind=0;ind<sequence.length;ind+=3){
-      if(sequence.substring(ind,ind+3).match(regex)){
-        annotations.push({
-        name: patternName.replace(/_/g, ' '),
-        start: ind+1,
-        end: ind+4,
-        direction: 1,
-        color: getPatternColor(patternName),
-        type: getPatternType(patternName)
-        });
-      }
-    }
+//import { API_ENDPOINT, MODEL, getApiKey } from './utils/apiConfig';
+const API_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
+const MODEL = 'gpt-3.5-turbo';
+const getApiKey = () => {
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
+  if (!apiKey) {
+    throw new Error('OpenAI API key not found. Please check your .env file.');
   }
-
-  return annotations;
+  return apiKey;
 };
-const getPatternColor = (patternName) => {
+export const findDnaPatterns = async (sequence) => {
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getApiKey()}`
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [{
+          role: "system",
+          content: "You are a DNA sequence analyzer..."
+        }, {
+          role: "user",
+          content: `Analyze this DNA sequence: ${sequence}`
+        }],
+        temperature: 0.3
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API request failed: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return formatAnnotations(data.choices[0].message.content);
+  } catch (error) {
+    console.error('Error analyzing DNA sequence:', error);
+    throw error;
+  }
+};
+
+const formatAnnotations = (gptResponse) => {
+  try {
+    const features = JSON.parse(gptResponse);
+    return features.map(feature => ({
+      name: feature.name,
+      start: feature.start,
+      end: feature.end,
+      direction: feature.direction || 1,
+      color: getPatternColor(feature.type),
+      type: feature.type
+    }));
+  } catch (error) {
+    console.error('Error parsing GPT response:', error);
+    return [];
+  }
+};
+
+const getPatternColor = (type) => {
   const colors = {
-    TATA_BOX: '#FF6B6B',
-    CAAT_BOX: '#4ECDC4',
-    GC_BOX: '#45B7D1',
-    ENHANCER: '#96CEB4',
-    SILENCER: '#D4A5A5',  
-    START_CODON: '#9CE37D', 
-    STOP_CODONS: '#FF9999',
-    DEFAULT: '#6C757D'
+    promoter: '#FF6B6B',
+    regulatory: '#4ECDC4',
+    coding: '#9CE37D',
+    restriction: '#45B7D1',
+    other: '#6C757D'
   };
-  return colors[patternName] || colors.DEFAULT;
-};
-
-const getPatternType = (patternName) => {
-  if (patternName.includes('BOX')) return 'promoter';
-  if (patternName.includes('CODON')) return 'coding';
-  if (patternName.includes('ENHANCER') || patternName.includes('SILENCER')) return 'regulatory';
-  return 'other';
+  return colors[type] || colors.other;
 };
