@@ -11,6 +11,7 @@ const getApiKey = () => {
 export const findDnaPatterns = async (sequence) => {
   try {
     const response = await fetch(API_ENDPOINT, {
+      mode: 'no-cors',
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
