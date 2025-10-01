@@ -1,43 +1,40 @@
-//import { API_ENDPOINT, MODEL, getApiKey } from './utils/apiConfig';
-const API_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
-const MODEL = 'gpt-3.5-turbo';
+import { GoogleGenAI } from "@google/genai";
+
 const getApiKey = () => {
-  const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
+  const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
   if (!apiKey) {
-    throw new Error('OpenAI API key not found. Please check your .env file.');
+    throw new Error('Google API key not found. Please check your .env file.');
   }
   return apiKey;
 };
+
+const ai = new GoogleGenAI({ apiKey: getApiKey() });
+
 export const findDnaPatterns = async (sequence) => {
   try {
-    const response = await fetch(API_ENDPOINT, {
-      mode: 'no-cors',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${getApiKey()}`
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [{
-          role: "system",
-          content: "You are a DNA sequence analyzer..."
-        }, {
-          role: "user",
-          content: `Analyze this DNA sequence: ${sequence}`
-        }],
-        temperature: 0.3
-      })
+    const response = await ai.models.generateContent({
+      model: "gemini-2.0-flash-lite",
+      contents: `You are a DNA sequence analyzer. Analyze DNA sequences and return a JSON array of features, and have at least 25 that are biologically accurate.
+            Each feature should have: 
+            - name: string (feature name)
+            - start: number (0-based start position)
+            - end: number (0-based end position)
+            - type: string (one of: "promoter", "regulatory", "coding", "restriction", "other")
+            - direction: number (1 for forward, -1 for reverse)
+            Example output format:
+            [{"name": "Start Codon", "start": 0, "end": 2, "type": "coding", "direction": 1}]
+            Analyze this DNA sequence and identify biological features: ${sequence}`,
     });
 
-    if (!response.ok) {
-      throw new Error(`API request failed: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return formatAnnotations(data.choices[0].message.content);
+    const result = await response.response;
+    const text = result.text();
+    console.log('AI Response:', text);
+    return formatAnnotations(text);
   } catch (error) {
     console.error('Error analyzing DNA sequence:', error);
+    if (error.message.includes('API key')) {
+      throw new Error('API key configuration error. Please check your environment variables.');
+    }
     throw error;
   }
 };
@@ -45,16 +42,20 @@ export const findDnaPatterns = async (sequence) => {
 const formatAnnotations = (gptResponse) => {
   try {
     const features = JSON.parse(gptResponse);
+    if (!Array.isArray(features)) {
+      throw new Error('Invalid response format: expected array');
+    }
+    
     return features.map(feature => ({
-      name: feature.name,
-      start: feature.start,
-      end: feature.end,
-      direction: feature.direction || 1,
+      name: feature.name || 'Unknown feature',
+      start: parseInt(feature.start) || 0,
+      end: parseInt(feature.end) || 0,
+      direction: feature.direction === -1 ? -1 : 1,
       color: getPatternColor(feature.type),
-      type: feature.type
+      type: feature.type || 'other'
     }));
   } catch (error) {
-    console.error('Error parsing GPT response:', error);
+    console.error('Error parsing response:', error);
     return [];
   }
 };
