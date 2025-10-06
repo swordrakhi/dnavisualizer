@@ -41,7 +41,11 @@ export const findDnaPatterns = async (sequence) => {
 
 const formatAnnotations = (gptResponse) => {
   try {
-    const features = JSON.parse(gptResponse);
+    // Tip: Sometimes the model might wrap the JSON in markdown backticks.
+    // This line can help make parsing more robust.
+    const cleanResponse = gptResponse.replace(/```json/g, '').replace(/```/g, '').trim();
+    const features = JSON.parse(cleanResponse);
+
     if (!Array.isArray(features)) {
       throw new Error('Invalid response format: expected array');
     }
