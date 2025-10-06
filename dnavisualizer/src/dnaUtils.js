@@ -25,7 +25,7 @@ export const findDnaPatterns = async (sequence) => {
             [{"name": "Start Codon", "start": 0, "end": 2, "type": "coding", "direction": 1}]
             Analyze this DNA sequence and identify biological features: ${sequence}`,
     });
-
+    console.log('AI Raw Response:', response);
     const result = await response.response;
     const text = result.text();
     console.log('AI Response:', text);
