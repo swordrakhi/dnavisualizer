@@ -7,18 +7,27 @@ import Header from './components/Header'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import React, { useState } from 'react';
 import DnaVisualizer from './components/DnaVisualizer'
+import ParameterControl from './components/ParameterControls'
 const root = createRoot(document.getElementById("root")) 
 
 const App = () => {
-  const [sequence, setSequence] = useState('')
+  const [sequence, setSequence] = useState('');
+  const [mutationRate, setMutationRate] = useState(0);
+  const [carcinogenLevel, setCarcinogenLevel] = useState(0);
   return (
     <div style={{backgroundColor: '#1a1b1e' }}>
       <Header />
-      <div>
+      <div style={{ display: 'flex'}}>
       <DnaInput onSequenceLoaded={(newSequence) => {
         setSequence(newSequence)
       }} />
       </div>
+      <ParameterControl 
+  mutationRate={mutationRate}
+  carcinogenLevel={carcinogenLevel}
+  setMutationRate={setMutationRate}
+  setCarcinogenLevel={setCarcinogenLevel}
+/>
       <DnaVisualizer sequence={sequence} />
     </div>
   )
