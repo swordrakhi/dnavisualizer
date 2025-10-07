@@ -48,7 +48,5 @@ async function main() {
   console.log(response.text);
 }
 
-main();
-main();
-main();
+
 main();*/
