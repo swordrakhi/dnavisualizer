@@ -25,11 +25,10 @@ export const findDnaPatterns = async (sequence) => {
             [{"name": "Start Codon", "start": 0, "end": 2, "type": "coding", "direction": 1}]
             Analyze this DNA sequence and identify biological features: ${sequence}`,
     });
-    console.log('AI Raw Response:', response);
-    const result = await response.response;
-    const text = result.text();
-    console.log('AI Response:', text);
-    return formatAnnotations(text);
+    console.log('AI Response Object:', response);
+    const result = await response.text;
+    console.log('Raw AI Response:', result);
+    return formatAnnotations(result);
   } catch (error) {
     console.error('Error analyzing DNA sequence:', error);
     if (error.message.includes('API key')) {
@@ -40,16 +39,16 @@ export const findDnaPatterns = async (sequence) => {
 };
 
 const formatAnnotations = (gptResponse) => {
+  const cleanResponse = gptResponse.replace(/```json/g, '').replace(/```/g, '').trim();
+  console.log('Cleaned Response:', cleanResponse);
   try {
-    // Tip: Sometimes the model might wrap the JSON in markdown backticks.
-    // This line can help make parsing more robust.
-    const cleanResponse = gptResponse.replace(/```json/g, '').replace(/```/g, '').trim();
     const features = JSON.parse(cleanResponse);
-
     if (!Array.isArray(features)) {
       throw new Error('Invalid response format: expected array');
     }
-    
+    else{
+      console.log('All good');
+    }
     return features.map(feature => ({
       name: feature.name || 'Unknown feature',
       start: parseInt(feature.start) || 0,

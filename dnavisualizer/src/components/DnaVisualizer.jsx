@@ -12,17 +12,18 @@ const DnaVisualizer = ({ sequence }) => {
   
     useEffect(() => {
     const analyzeSequence = async () => {
-      setIsLoading(true);
-      setError(null);
       try {
+        setIsLoading(true);
+        setError(null);
         const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase());
+        console.log('AI Annotations:', aiAnnotations);
         setAnnotations(aiAnnotations);
       } catch (err) {
         setError('Failed to analyze sequence');
         console.error(err);
-      } /*finally {
+      } finally {
         setIsLoading(false);
-      }*/
+      }
     };
 
     analyzeSequence();
