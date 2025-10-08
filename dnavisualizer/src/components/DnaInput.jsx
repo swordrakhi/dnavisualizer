@@ -31,7 +31,7 @@ const DnaInput = ({ onSequenceLoaded }) => {
 
   const randomSeq = () => {
     let sequence = 'ATG';
-    const numberOfCodons = 331; // Generate 331 codons
+    const numberOfCodons = 100; // Generate 331 codons
     for (let i = 0; i < numberOfCodons; i++) {
       const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
       sequence += randomCodon;
