@@ -1,5 +1,5 @@
 import { SeqViz } from "seqviz"
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import { findDnaPatterns } from '/workspaces/dnavisualizer/dnavisualizer/src/dnaUtils.js'
 
@@ -9,8 +9,12 @@ const DnaVisualizer = ({ sequence }) => {
   const [error, setError] = useState(null);
   const displaySequence = sequence || 'taccataagcttcgtacccttaggtctctcgcgttttgatggcgctgacaagtcagtactttgagcatgcgatcgatactggccgcgagaagtgtcctagactagtactggatgccagtggtcacgatacaaagctggcgttttcagtagcgccttaccgaaggataaaagttcaccacggagcaggcaactacctcggaggtccggggcaccctagacgctcagaggacagagcgatacacacggccctgattcgtttccggacgggttcccgacccggcctctctgtcggggttgggcttgtatgtaagtccgacataatcttgccaagtatgtagccggcctctgctttcaacaccacatttaatgtctgcaatatgtgatttttgcgtcgtgtcaacgctttgttaggcacgtctcgacataagtacccctccctataaaatattgtcaagggtctgacgccaccgcccacaaggccgtcattgcgaaggcgactatccagatcttatcttaagacaatgcgaccatctcttaattgatctgtgctagggcgtctagtaaaagactatgctggcagtaacgtgtcgcggaacctacatcgcttaagaacacacaccctctgtctactgcggatgacctcaaccgctagggtagtcggatgataacctgacaacgacgtttgctcgaaggaacaaagcatagacccggcagaaaaacgatggccttaccgcctagggcgtaaatcgtggcacagacagcaaaatcacgaaggatatatggttcccccagtacgggaacgcatcactcaagcacctacttagagacatccttgaagcgttcgttcaggggaccatgtaaatgccggtagctgcactgcagattacgtcggatctagcacagttttgccggtctgataaccttgaagctagtgagtgaatcaacttcattatggtggatgcataccgaagggctcgttccctgatgcgtcagtattctt'
   //const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
-  
+  const isFirstRender = useRef(true);
     useEffect(() => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        return;
+      }
     const analyzeSequence = async () => {
       try {
         setIsLoading(true);

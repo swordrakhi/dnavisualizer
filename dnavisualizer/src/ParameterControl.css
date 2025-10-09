@@ -3,10 +3,10 @@
   padding: 1.5rem;
   border-radius: 12px;
   color: #e2e8f0;
-  max-width: 600px;
   margin: 2rem auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  width: 50%;
 }
 
 .parameter-control-container h2 {

@@ -14,20 +14,23 @@ const App = () => {
   const [sequence, setSequence] = useState('');
   const [mutationRate, setMutationRate] = useState(0);
   const [carcinogenLevel, setCarcinogenLevel] = useState(0);
+  const [codonCount, setCodonCount] = useState(100);
   return (
     <div style={{backgroundColor: '#1a1b1e' }}>
       <Header />
-      <div style={{ display: 'flex'}}>
+      <div style={{ display: 'flex', justifyContent: 'center',
+    paddingLeft: '5%', paddingRight: '5%', paddingBottom: '2%', paddingTop: '2%', 
+    width: '100%'  }}>
       <DnaInput onSequenceLoaded={(newSequence) => {
         setSequence(newSequence)
-      }} />
-      </div>
+      }} numCodons={codonCount} setCodons={setCodonCount}/>
       <ParameterControl 
   mutationRate={mutationRate}
   carcinogenLevel={carcinogenLevel}
   setMutationRate={setMutationRate}
   setCarcinogenLevel={setCarcinogenLevel}
 />
+      </div>
       <DnaVisualizer sequence={sequence} />
     </div>
   )

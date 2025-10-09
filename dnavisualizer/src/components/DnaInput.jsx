@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 
-const DnaInput = ({ onSequenceLoaded }) => {
+const DnaInput = ({ onSequenceLoaded, numCodons, setCodons }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
+  const [codonValue, setCodonValue] = useState(0);
 
   const validCodons = [
     'GCT', 'GCC', 'GCA', 'GCG', // Alanine
@@ -31,7 +32,7 @@ const DnaInput = ({ onSequenceLoaded }) => {
 
   const randomSeq = () => {
     let sequence = 'ATG';
-    const numberOfCodons = 100; // Generate 331 codons
+    const numberOfCodons = numCodons; // Generate 331 codons
     for (let i = 0; i < numberOfCodons; i++) {
       const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
       sequence += randomCodon;
@@ -63,18 +64,34 @@ const DnaInput = ({ onSequenceLoaded }) => {
     setError('');
     onSequenceLoaded(textInput.toUpperCase());
   };
+  const handleCodonChange = (event) => {
+    setCodonValue(event.target.value);
+  };
+const setCodon = () => {
+    setCodons(codonValue-2); // Subtract 2 for start and stop codons
+  };
 
   return (
     <div className="dna-input-container">
       <h2>Input DNA Sequence</h2>
       
       <form onSubmit={handleTextSubmit} className="text-input-form">
+        <div className='text-area-container' style={{ display: 'flex', flexDirection: 'row', width: '100%', justifyContent: 'center' }}>
+          <div className='text-area-div' style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h4 style={{alignItems: 'center'}}>Enter DNA Sequence</h4>
         <textarea
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
           placeholder="Enter DNA sequence (A, T, C, G)"
           rows="4"
         />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingLeft: '20px' }}>
+          <h4>Number of Codons</h4>
+        <input type="number" name="codonCount" value={codonValue} onChange={handleCodonChange}/>
+        <button type="button" onClick={setCodon} className='green-circle-button'>Set</button>
+        </div>
+        </div>
         <button className='random' type='button'  onClick={randomSeq}>Random DNA Sequence</button>
         <button type="submit" className='submitSeq'>Submit Sequence</button>
       </form>

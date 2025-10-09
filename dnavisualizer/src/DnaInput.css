@@ -3,9 +3,10 @@
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-  max-width: 600px;
   margin: 0 auto;
+  margin-right: 5%;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 50%;
 }
 
 .dna-input-container h2 {
@@ -22,7 +23,7 @@
   gap: 1.25rem;
 }
 
-.text-input-form textarea {
+.text-input-form textarea, .text-input-form input[type="number"] {
   padding: 1rem;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -35,7 +36,7 @@
   transition: all 0.3s ease;
 }
 
-.text-input-form textarea:focus {
+.text-input-form textarea:focus, .text-input-form input[type="number"]:focus {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
@@ -91,4 +92,27 @@
   text-align: center;
   padding: 2rem;
   font-size: 1.1rem;
+}
+h4{
+  color: #ccc;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+.green-circle-button {
+  display: 'block';
+  margin-top: 10px;
+  background-color: #1b9d4b;
+  font-weight: bold;
+  color: #ccc; 
+  border-radius: 50%; 
+  padding: 15px;
+  width: 50px; 
+  height: 50px; 
+  justify-content: center;
+  align-items: center; 
+  border: none; 
+  cursor: pointer; 
+  outline: none; 
 }
