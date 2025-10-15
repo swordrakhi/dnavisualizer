@@ -25,7 +25,6 @@ export const findDnaPatterns = async (sequence, mutationRate, carcinogenLevel) =
             [{"name": "Start Codon", "start": 0, "end": 2, "type": "coding", "direction": 1}]
             Analyze this DNA sequence and identify biological features with the sequence provided having a mutation rate of ${mutationRate} and a carcinogen level of ${carcinogenLevel} : ${sequence}`,
     });
-    console.log('AI Response Object:', response);
     const result = await response.text;
     console.log('Raw AI Response:', result);
     return formatAnnotations(result);

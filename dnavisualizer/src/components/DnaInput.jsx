@@ -61,7 +61,14 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
       return;
     }
     setError('');
+    if(textInput.toUpperCase() == setSeq){
+      let randCodonN = Math.floor(Math.random() * validCodons.length);
+      let randCodon = validCodons[randCodonN];
+      onSequenceLoaded(textInput.toUpperCase().slice(0,5) + randCodon + textInput.toUpperCase().slice(5));
+    }
+    else{
     onSequenceLoaded(textInput.toUpperCase());
+    }
   };
   const handleCodonChange = (event) => {
     setCodonValue(event.target.value);
@@ -69,14 +76,10 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
 const setCodon = () => {
     setCodons(codonValue-2); // Subtract 2 for start and stop codons
   };
-const clearCache = () => {
-  setTextInput('');
-  setError('');
-  setCodonValue(0);
-  setSeq('');       // Clear sequence in parent
-  setCodons(0);     // Reset codon count in parent
-};
-
+  const clearCache = () => {
+    setTextInput('');
+    setCodonValue(0);
+  }
   return (
     <div className="dna-input-container">
       <h2>Input DNA Sequence</h2>

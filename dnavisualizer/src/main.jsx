@@ -23,7 +23,7 @@ const App = () => {
     width: '100%'  }}>
       <DnaInput onSequenceLoaded={(newSequence) => {
         setSequence(newSequence)
-      }} numCodons={codonCount} setCodons={setCodonCount} setSeq={setSequence}/>
+      }} numCodons={codonCount} setCodons={setCodonCount} setSeq={sequence}/>
       <ParameterControl 
   mutationRate={mutationRate}
   carcinogenLevel={carcinogenLevel}

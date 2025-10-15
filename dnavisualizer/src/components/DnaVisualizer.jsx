@@ -19,9 +19,7 @@ const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
       try {
         setIsLoading(true);
         setError(null);
-        console.log('Analyzing sequence with mutation rate:', mutationRate, 'and carcinogen level:', carcinogenLevel);
         const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase(), mutationRate, carcinogenLevel);
-        console.log('AI Annotations:', aiAnnotations);
         setAnnotations(aiAnnotations);
       } catch (err) {
         setError('Failed to analyze sequence');
