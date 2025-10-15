@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 
-const DnaInput = ({ onSequenceLoaded, numCodons, setCodons }) => {
+const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
   const [codonValue, setCodonValue] = useState(0);
@@ -50,17 +50,16 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons }) => {
   };
 
   const handleTextSubmit = (e) => {
+    console.log('Submitting sequence:', textInput);
     e.preventDefault();
     if (!textInput) {
       setError('Please enter a DNA sequence');
       return;
     }
-    
     if (!validateDnaSequence(textInput)) {
       setError('Invalid DNA sequence. Use only A, T, C, G.');
       return;
     }
-
     setError('');
     onSequenceLoaded(textInput.toUpperCase());
   };
@@ -70,6 +69,13 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons }) => {
 const setCodon = () => {
     setCodons(codonValue-2); // Subtract 2 for start and stop codons
   };
+const clearCache = () => {
+  setTextInput('');
+  setError('');
+  setCodonValue(0);
+  setSeq('');       // Clear sequence in parent
+  setCodons(0);     // Reset codon count in parent
+};
 
   return (
     <div className="dna-input-container">
@@ -94,6 +100,7 @@ const setCodon = () => {
         </div>
         <button className='random' type='button'  onClick={randomSeq}>Random DNA Sequence</button>
         <button type="submit" className='submitSeq'>Submit Sequence</button>
+        <button className='reset' type='button' onClick={clearCache}>Clear Cache</button>
       </form>
 
       {error && <div className="error-message">{error}</div>}

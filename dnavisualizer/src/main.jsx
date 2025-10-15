@@ -23,7 +23,7 @@ const App = () => {
     width: '100%'  }}>
       <DnaInput onSequenceLoaded={(newSequence) => {
         setSequence(newSequence)
-      }} numCodons={codonCount} setCodons={setCodonCount}/>
+      }} numCodons={codonCount} setCodons={setCodonCount} setSeq={setSequence}/>
       <ParameterControl 
   mutationRate={mutationRate}
   carcinogenLevel={carcinogenLevel}
@@ -31,7 +31,8 @@ const App = () => {
   setCarcinogenLevel={setCarcinogenLevel}
 />
       </div>
-      <DnaVisualizer sequence={sequence} />
+      <DnaVisualizer sequence={sequence} mutationRate={mutationRate}
+  carcinogenLevel={carcinogenLevel}/>
     </div>
   )
 }

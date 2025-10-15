@@ -10,7 +10,7 @@ const getApiKey = () => {
 
 const ai = new GoogleGenAI({ apiKey: getApiKey() });
 
-export const findDnaPatterns = async (sequence) => {
+export const findDnaPatterns = async (sequence, mutationRate, carcinogenLevel) => {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.0-flash-lite",
@@ -23,7 +23,7 @@ export const findDnaPatterns = async (sequence) => {
             - direction: number (1 for forward, -1 for reverse)
             Example output format:
             [{"name": "Start Codon", "start": 0, "end": 2, "type": "coding", "direction": 1}]
-            Analyze this DNA sequence and identify biological features: ${sequence}`,
+            Analyze this DNA sequence and identify biological features with the sequence provided having a mutation rate of ${mutationRate} and a carcinogen level of ${carcinogenLevel} : ${sequence}`,
     });
     console.log('AI Response Object:', response);
     const result = await response.text;
