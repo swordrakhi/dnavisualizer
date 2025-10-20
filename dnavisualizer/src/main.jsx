@@ -8,6 +8,7 @@ import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import React, { useState } from 'react';
 import DnaVisualizer from './components/DnaVisualizer'
 import ParameterControl from './components/ParameterControls'
+import TumorVisualizer from './components/TumorVisualizer'
 const root = createRoot(document.getElementById("root")) 
 
 const App = () => {
@@ -33,6 +34,7 @@ const App = () => {
       </div>
       <DnaVisualizer sequence={sequence} mutationRate={mutationRate}
   carcinogenLevel={carcinogenLevel}/>
+    <TumorVisualizer dna={sequence} />
     </div>
   )
 }
