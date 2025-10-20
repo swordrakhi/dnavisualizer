@@ -1,0 +1,353 @@
+{
+type: uploaded file
+fileName: TumorVisualizer.jsx
+fullContent:
+import React, { useRef, useEffect, useState } from 'react';
+
+// DNA to visual properties (example mutation logic)
+const mapDNAtoTumorProperties = (dna) => {
+  const length = dna.length;
+  const gcContent = (dna.match(/[GC]/gi) || []).length / length;
+  const mutations = dna.match(/[^ACGT]/gi)?.length || 0;
+  console.log('Mutations:', mutations);
+
+  return {
+    radius: 50 + length % 50,
+    color: `hsl(${gcContent * 360}, 80%, 60%)`,
+    distortion: mutations * 2 + 10,
+  };
+};
+const TumorVisualizer = ({ dna }) => {
+  const canvasRef = useRef(null);
+  const [props, setProps] = useState(mapDNAtoTumorProperties(dna));
+
+  useEffect(() => {
+    setProps(mapDNAtoTumorProperties(dna));
+  }, [dna]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let t = 0;
+
+    const drawTumor = () => {
+      const { radius, color, distortion } = props;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+
+      ctx.beginPath();
+      for (let i = 0; i < Math.PI * 2; i += 0.05) {
+        const r =
+          radius +
+          Math.sin(i * distortion + t) * 10 +
+          Math.cos(i * distortion * 0.5 + t) * 5;
+
+        const x = Math.cos(i) * r;
+        const y = Math.sin(i) * r;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.restore();
+      t += 0.03;
+      animationFrameId = requestAnimationFrame(drawTumor);
+    };
+
+    drawTumor();
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [props]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={400}
+      height={400}
+      style={{ border: '1px solid #ccc', background: '#000' }}
+    />
+  );
+};
+
+export default TumorVisualizer;
+
+}
+{
+type: uploaded file
+fileName: DnaInput.jsx
+fullContent:
+import React, { useState } from 'react';
+import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
+
+const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
+  const [textInput, setTextInput] = useState('');
+  const [error, setError] = useState('');
+  const [codonValue, setCodonValue] = useState(0);
+
+  const validCodons = [
+    'GCT', 'GCC', 'GCA', 'GCG', // Alanine
+    'CGT', 'CGC', 'CGA', 'CGG', 'AGA', 'AGG', // Arginine
+    'AAT', 'AAC', // Asparagine
+    'GAT', 'GAC', // Aspartic acide
+    'TGT', 'TGC', // Cysteine
+    'CAA', 'CAG', // Glutamine
+    'GAA', 'GAG', // Glutamic acid
+    'GGT', 'GGC', 'GGA', 'GGG', // Glycine
+    'CAT', 'CAC', // Histidine
+    'ATT', 'ATC', 'ATA', // Isoleucine
+    'CTT', 'CTC', 'CTA', 'CTG', 'TTA', 'TTG', // Leucine
+    'AAA', 'AAG', // Lysine
+    'TTT', 'TTC', // Phenylalanine
+    'CCT', 'CCC', 'CCA', 'CCG', // Proline
+    'TCT', 'TCC', 'TCA', 'TCG', 'AGT', 'AGC', // Serine
+    'ACT', 'ACC', 'ACA', 'ACG', // Threonine
+    'TGG', // Tryptophan
+    'TAT', 'TAC', // Tyrosine
+    'GTT', 'GTC', 'GTA', 'GTG' // Valine
+  ];
+
+  const stopCodons = ['TAA', 'TAG', 'TGA'];
+
+  const randomSeq = () => {
+    let sequence = 'ATG';
+    const numberOfCodons = numCodons; // Generate 331 codons
+    for (let i = 0; i < numberOfCodons; i++) {
+      const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
+      sequence += randomCodon;
+    }
+    const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
+    sequence += stopCodon;
+    
+    setTextInput(sequence);
+    setError('');
+  }
+
+  const validateDnaSequence = (sequence) => {
+    const validNucleotides = /^[ATCG]+$/i;
+    return validNucleotides.test(sequence);
+  };
+
+  const handleTextSubmit = (e) => {
+    console.log('Submitting sequence:', textInput);
+    e.preventDefault();
+    if (!textInput) {
+      setError('Please enter a DNA sequence');
+      return;
+    }
+    if (!validateDnaSequence(textInput)) {
+      setError('Invalid DNA sequence. Use only A, T, C, G.');
+      return;
+    }
+    setError('');
+    if(textInput.toUpperCase() == setSeq){
+      let randCodonN = Math.floor(Math.random() * validCodons.length);
+      let randCodon = validCodons[randCodonN];
+      onSequenceLoaded(textInput.toUpperCase().slice(0,5) + randCodon + textInput.toUpperCase().slice(5));
+    }
+    else{
+    onSequenceLoaded(textInput.toUpperCase());
+    }
+  };
+  const handleCodonChange = (event) => {
+    setCodonValue(event.target.value);
+  };
+const setCodon = () => {
+    setCodons(codonValue-2); // Subtract 2 for start and stop codons
+  };
+  const clearCache = () => {
+    setTextInput('');
+    setCodonValue(0);
+  }
+  return (
+    <div className="dna-input-container">
+      <h2>Input DNA Sequence</h2>
+      
+      <form onSubmit={handleTextSubmit} className="text-input-form">
+        <div className='text-area-container' style={{ display: 'flex', flexDirection: 'row', width: '100%', justifyContent: 'center' }}>
+          <div className='text-area-div' style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h4 style={{alignItems: 'center'}}>Enter DNA Sequence</h4>
+        <textarea
+          value={textInput}
+          onChange={(e) => setTextInput(e.target.value)}
+          placeholder="Enter DNA sequence (A, T, C, G)"
+          rows="4"
+        />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingLeft: '20px' }}>
+          <h4>Number of Codons</h4>
+        <input type="number" name="codonCount" value={codonValue} onChange={handleCodonChange}/>
+        <button type="button" onClick={setCodon} className='green-circle-button'>Set</button>
+        </div>
+        </div>
+        <button className='random' type='button'  onClick={randomSeq}>Random DNA Sequence</button>
+        <button type="submit" className='submitSeq'>Submit Sequence</button>
+        <button className='reset' type='button' onClick={clearCache}>Clear Cache</button>
+      </form>
+
+      {error && <div className="error-message">{error}</div>}
+    </div>
+  );
+};
+export default DnaInput;
+}
+{
+type: uploaded file
+fileName: ParameterControls.jsx
+fullContent:
+// ParameterControl.jsx
+import React from "react";
+import "/workspaces/dnavisualizer/dnavisualizer/src/ParameterControl.css";
+
+const ParameterControl = ({ mutationRate, carcinogenLevel, setMutationRate, setCarcinogenLevel }) => {
+  return (
+    <div className="parameter-control-container">
+      <h2>Parameter Controls</h2>
+
+      <div className="slider-group">
+        <label htmlFor="mutationRate">Mutation Rate: {mutationRate}%</label>
+        <input
+          id="mutationRate"
+          type="range"
+          min="0"
+          max="100"
+          value={mutationRate}
+          onChange={(e) => setMutationRate(Number(e.target.value))}
+        />
+      </div>
+
+      <div className="slider-group">
+        <label htmlFor="carcinogenLevel">Carcinogen Level: {carcinogenLevel}%</label>
+        <input
+          id="carcinogenLevel"
+          type="range"
+          min="0"
+          max="100"
+          value={carcinogenLevel}
+          onChange={(e) => setCarcinogenLevel(Number(e.target.value))}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default ParameterControl;
+
+}
+{
+type: uploaded file
+fileName: DnaVisualizer.jsx
+fullContent:
+import { SeqViz } from "seqviz"
+import { useState, useEffect, useRef } from 'react'
+import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
+import { findDnaPatterns } from '/workspaces/dnavisualizer/dnavisualizer/src/dnaUtils.js'
+
+const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
+  const [dynamicAnnotations, setAnnotations] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const displaySequence = sequence || 'taccataagcttcgtacccttaggtctctcgcgttttgatggcgctgacaagtcagtactttgagcatgcgatcgatactggccgcgagaagtgtcctagactagtactggatgccagtggtcacgatacaaagctggcgttttcagtagcgccttaccgaaggataaaagttcaccacggagcaggcaactacctcggaggtccggggcaccctagacgctcagaggacagagcgatacacacggccctgattcgtttccggacgggttcccgacccggcctctctgtcggggttgggcttgtatgtaagtccgacataatcttgccaagtatgtagccggcctctgctttcaacaccacatttaatgtctgcaatatgtgatttttgcgtcgtgtcaacgctttgttaggcacgtctcgacataagtacccctccctataaaatattgtcaagggtctgacgccaccgcccacaaggccgtcattgcgaaggcgactatccagatcttatcttaagacaatgcgaccatctcttaattgatctgtgctagggcgtctagtaaaagactatgctggcagtaacgtgtcgcggaacctacatcgcttaagaacacacaccctctgtctactgcggatgacctcaaccgctagggtagtcggatgataacctgacaacgacgtttgctcgaaggaacaaagcatagacccggcagaaaaacgatggccttaccgcctagggcgtaaatcgtggcacagacagcaaaatcacgaaggatatatggttcccccagtacgggaacgcatcactcaagcacctacttagagacatccttgaagcgttcgttcaggggaccatgtaaatgccggtagctgcactgcagattacgtcggatctagcacagttttgccggtctgataaccttgaagctagtgagtgaatcaactcattatggtggatgcataccgaagggctcgttccctgatgcgtcagtattctt'
+  //const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
+  const isFirstRender = useRef(true);
+    useEffect(() => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        return;
+      }
+    const analyzeSequence = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase(), mutationRate, carcinogenLevel);
+        setAnnotations(aiAnnotations);
+      } catch (err) {
+        setError('Failed to analyze sequence');
+        console.error(err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    analyzeSequence();
+  }, [displaySequence]);
+
+  return (
+    <div className='seqviz-wrapper'>
+      <div className='seqviz-container'>
+        <h2>DNA Sequence Visualization</h2>
+        <div className='seqviz-content'>
+          {isLoading ? (
+            <div className="loading-message">Analyzing DNA sequence...</div>
+          ) : error ? (
+            <div className="error-message">{error}</div>
+          ) : (
+          <SeqViz 
+            name='New Strand' 
+            seq={displaySequence}
+            viewer="both"
+            style={{ 
+              height: "500px", 
+              width: "100%",
+              overflow: "hidden"
+            }}
+            options={{
+              viewer: {
+                maximumHeightPx: 500,
+                zoomLevel: 0.8,
+              },
+              base: {
+                color: "#e2e8f0",
+                thickness: 1.5,
+              },
+              highlight: {
+                color: "#3b82f6",
+              },
+              showAxis: true,
+              showIndex: true,
+              showComplement: true,
+              rotateOnScroll: false,
+              backbone: {
+                color: "#94a3b8",
+              },
+              selection: {
+                color: "#3b82f6",
+              },
+            }} 
+            annotations={dynamicAnnotations} 
+          />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default DnaVisualizer;
+
+}
+{
+type: uploaded file
+fileName: Header.jsx
+fullContent:
+import React from 'react'
+import logo from '/workspaces/dnavisualizer/dnavisualizer/src/assets/image.png'
+import '/workspaces/dnavisualizer/dnavisualizer/src/Header.css'
+
+export default function Header() {
+  return (
+    <header>
+            <nav>
+                <img src={logo} alt="React logo" />
+                <span>DNA Visualizer</span>
+            </nav>
+        </header>
+  )
+}
+}

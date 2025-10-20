@@ -1,19 +1,20 @@
 import React, { useRef, useEffect, useState } from 'react';
 
 // DNA to visual properties (example mutation logic)
-const mapDNAtoTumorProperties = (dna) => {
+const mapDNAtoTumorProperties = (dna, mutationRate = 0, carcinogenLevel = 0) => {
   const length = dna.length;
   const gcContent = (dna.match(/[GC]/gi) || []).length / length;
-  const mutations = dna.match(/[^ACGT]/gi)?.length || 0;
-  console.log('Mutations:', mutations);
+  const mutations = (dna.match(/[^ACGT]/gi) || []).length;
+
+  const distortionFactor = mutations * 2 + mutationRate * 0.5 + carcinogenLevel * 0.3;
 
   return {
     radius: 50 + length % 50,
     color: `hsl(${gcContent * 360}, 80%, 60%)`,
-    distortion: mutations * 2 + 10,
+    distortion: distortionFactor,
   };
 };
-console.log(mapDNAtoTumorProperties('AGCTAGCTAGCTNNNNN'));
+
 const TumorVisualizer = ({ dna }) => {
   const canvasRef = useRef(null);
   const [props, setProps] = useState(mapDNAtoTumorProperties(dna));

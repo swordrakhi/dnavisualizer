@@ -9,6 +9,7 @@ import React, { useState } from 'react';
 import DnaVisualizer from './components/DnaVisualizer'
 import ParameterControl from './components/ParameterControls'
 import TumorVisualizer from './components/TumorVisualizer'
+import MutationSimulator from './components/MutationSimulator'
 const root = createRoot(document.getElementById("root")) 
 
 const App = () => {
@@ -35,6 +36,13 @@ const App = () => {
       <DnaVisualizer sequence={sequence} mutationRate={mutationRate}
   carcinogenLevel={carcinogenLevel}/>
     <TumorVisualizer dna={sequence} />
+    <MutationSimulator
+  sequence={sequence}
+  mutationRate={mutationRate}
+  carcinogenLevel={carcinogenLevel}
+  onMutate={(newSeq) => setSequence(newSeq)}
+/>
+
     </div>
   )
 }
