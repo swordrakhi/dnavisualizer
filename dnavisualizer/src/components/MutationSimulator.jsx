@@ -8,7 +8,7 @@ const getRandomNucleotide = (exclude) => {
 };
 
 const mutateSequence = (sequence, mutationRate, carcinogenLevel) => {
-  const combinedRate = (mutationRate + carcinogenLevel) / 200; // Normalize: 0–1
+  const combinedRate = (mutationRate + carcinogenLevel) / 200;
   let mutated = '';
 
   for (let i = 0; i < sequence.length; i++) {
@@ -17,13 +17,10 @@ const mutateSequence = (sequence, mutationRate, carcinogenLevel) => {
       const mutationType = Math.random();
 
       if (mutationType < 0.6) {
-        // Substitution
         mutated += getRandomNucleotide(sequence[i]);
       } else if (mutationType < 0.8) {
-        // Deletion
         continue;
       } else {
-        // Insertion
         mutated += sequence[i] + getRandomNucleotide();
       }
     } else {
@@ -46,7 +43,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onMutate }
   return (
     <div className="mutation-simulator" style={{ marginTop: '2rem' }}>
       <h2>Mutation Simulator</h2>
-      <p>Simulate how mutations affect your DNA sequence based on selected parameters.</p>
       <button onClick={handleMutate}>Simulate Mutation</button>
       {mutatedSeq && (
         <div style={{ marginTop: '1rem' }}>
