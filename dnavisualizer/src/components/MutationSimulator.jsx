@@ -1,60 +1,299 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import * as d3 from 'd3';
+import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-const nucleotides = ['A', 'T', 'C', 'G'];
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData }) => {
+  const [isRunning, setIsRunning] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [generation, setGeneration] = useState(0);
+  const [mutationCount, setMutationCount] = useState(0);
+  const [cells, setCells] = useState([]);
+  const svgRef = useRef(null);
+  const simulationRef = useRef(null);
+  const animationRef = useRef(null);
 
-const getRandomNucleotide = (exclude) => {
-  const choices = nucleotides.filter(nuc => nuc !== exclude);
-  return choices[Math.floor(Math.random() * choices.length)];
-};
+  const MAX_GENERATIONS = 50;
+  const MUTATION_THRESHOLD = 5;
 
-const mutateSequence = (sequence, mutationRate, carcinogenLevel) => {
-  const combinedRate = (mutationRate + carcinogenLevel) / 200;
-  let mutated = '';
+  useEffect(() => {
+    if (!sequence) return;
 
-  for (let i = 0; i < sequence.length; i++) {
-    const rand = Math.random();
-    if (rand < combinedRate) {
-      const mutationType = Math.random();
+    const initialCell = {
+      id: 0,
+      generation: 0,
+      mutations: [],
+      sequence: sequence,
+      isTumor: false,
+      x: 400,
+      y: 300
+    };
+    setCells([initialCell]);
+  }, [sequence]);
 
-      if (mutationType < 0.6) {
-        mutated += getRandomNucleotide(sequence[i]);
-      } else if (mutationType < 0.8) {
-        continue;
-      } else {
-        mutated += sequence[i] + getRandomNucleotide();
+  useEffect(() => {
+    if (cells.length === 0 || !svgRef.current) return;
+
+    const svg = d3.select(svgRef.current);
+    const width = 800;
+    const height = 600;
+
+    svg.selectAll('*').remove();
+
+ 
+    const defs = svg.append('defs');
+    const gradient = defs.append('radialGradient')
+      .attr('id', 'tumor-gradient');
+    gradient.append('stop')
+      .attr('offset', '0%')
+      .attr('stop-color', '#ef4444');
+    gradient.append('stop')
+      .attr('offset', '100%')
+      .attr('stop-color', '#991b1b');
+
+
+    const links = [];
+    cells.forEach(cell => {
+      if (cell.parentId !== undefined) {
+        const parent = cells.find(c => c.id === cell.parentId);
+        if (parent) {
+          links.push({ source: parent, target: cell });
+        }
       }
-    } else {
-      mutated += sequence[i];
+    });
+
+
+    svg.append('g')
+      .selectAll('line')
+      .data(links)
+      .enter()
+      .append('line')
+      .attr('x1', d => d.source.x)
+      .attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x)
+      .attr('y2', d => d.target.y)
+      .attr('stroke', '#64748b')
+      .attr('stroke-width', 1)
+      .attr('stroke-opacity', 0.3);
+
+
+    const cellGroups = svg.append('g')
+      .selectAll('g')
+      .data(cells)
+      .enter()
+      .append('g')
+      .attr('transform', d => `translate(${d.x}, ${d.y})`);
+
+    cellGroups.append('circle')
+      .attr('r', d => d.isTumor ? 12 : 8)
+      .attr('fill', d => {
+        if (d.isTumor) return 'url(#tumor-gradient)';
+        const mutationRatio = d.mutations.length / MUTATION_THRESHOLD;
+        return d3.interpolate('#10b981', '#f59e0b')(mutationRatio);
+      })
+      .attr('stroke', d => d.isTumor ? '#dc2626' : '#059669')
+      .attr('stroke-width', d => d.isTumor ? 3 : 2)
+      .attr('opacity', 0.8);
+
+   
+    cellGroups.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', 4)
+      .attr('font-size', '10px')
+      .attr('fill', 'white')
+      .attr('font-weight', 'bold')
+      .text(d => d.mutations.length);
+
+  }, [cells]);
+
+  const applyMutation = (seq) => {
+    const mutationChance = (mutationRate / 100) + (carcinogenLevel / 200);
+    if (Math.random() > mutationChance) return { seq, mutated: false, position: -1 };
+
+    const nucleotides = ['A', 'T', 'C', 'G'];
+    const position = Math.floor(Math.random() * seq.length);
+    const currentBase = seq[position];
+    const newBase = nucleotides.filter(n => n !== currentBase)[Math.floor(Math.random() * 3)];
+    
+    const mutatedSeq = seq.slice(0, position) + newBase + seq.slice(position + 1);
+    console.log("New sequence: "+ mutatedSeq);
+    return { seq: mutatedSeq, mutated: true, position };
+  };
+
+  const simulateGeneration = () => {
+    if (!isRunning || isPaused) return;
+
+    setCells(prevCells => {
+      const newCells = [...prevCells];
+      const cellsToDivide = prevCells.filter(c => c.generation === generation);
+
+      cellsToDivide.forEach(cell => {
+
+        for (let i = 0; i < 2; i++) {
+          const mutation = applyMutation(cell.sequence);
+          const newMutations = mutation.mutated 
+            ? [...cell.mutations, { gen: generation + 1, pos: mutation.position }]
+            : cell.mutations;
+
+          const isTumor = newMutations.length >= MUTATION_THRESHOLD;
+          
+
+          const angle = (Math.PI * 2 * i / 2) + (Math.random() * 0.5);
+          const distance = 60 + (generation * 5);
+          const newX = cell.x + Math.cos(angle) * distance;
+          const newY = cell.y + Math.sin(angle) * distance;
+
+          const newCell = {
+            id: newCells.length,
+            parentId: cell.id,
+            generation: generation + 1,
+            mutations: newMutations,
+            sequence: mutation.seq,
+            isTumor,
+            x: Math.max(50, Math.min(750, newX)),
+            y: Math.max(50, Math.min(550, newY))
+          };
+
+          newCells.push(newCell);
+
+          if (mutation.mutated) {
+            setMutationCount(prev => prev + 1);
+          }
+        }
+      });
+
+      return newCells;
+    });
+
+    setGeneration(prev => prev + 1);
+  };
+
+  useEffect(() => {
+    if (isRunning && !isPaused && generation < MAX_GENERATIONS) {
+      animationRef.current = setTimeout(simulateGeneration, 800);
+    } else if (generation >= MAX_GENERATIONS) {
+      setIsRunning(false);
     }
-  }
 
-  return mutated;
-};
+    return () => {
+      if (animationRef.current) {
+        clearTimeout(animationRef.current);
+      }
+    };
+  }, [isRunning, isPaused, generation]);
 
-const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onMutate }) => {
-  const [mutatedSeq, setMutatedSeq] = useState('');
+  useEffect(() => {
+    if (onSimulationData) {
+      const tumorCells = cells.filter(c => c.isTumor).length;
+      const normalCells = cells.filter(c => !c.isTumor).length;
+      onSimulationData({
+        generation,
+        totalCells: cells.length,
+        tumorCells,
+        normalCells,
+        mutationCount,
+        tumorPercentage: cells.length > 0 ? ((tumorCells / cells.length) * 100).toFixed(1) : 0
+      });
+    }
+  }, [cells, generation, mutationCount]);
 
-  const handleMutate = () => {
-    const newSeq = mutateSequence(sequence, mutationRate, carcinogenLevel);
-    setMutatedSeq(newSeq);
-    onMutate && onMutate(newSeq);
+  const startSimulation = () => {
+    if (generation >= MAX_GENERATIONS) {
+      resetSimulation();
+    }
+    setIsRunning(true);
+    setIsPaused(false);
+  };
+
+  const pauseSimulation = () => {
+    setIsPaused(!isPaused);
+  };
+
+  const resetSimulation = () => {
+    setIsRunning(false);
+    setIsPaused(false);
+    setGeneration(0);
+    setMutationCount(0);
+    const initialCell = {
+      id: 0,
+      generation: 0,
+      mutations: [],
+      sequence: sequence,
+      isTumor: false,
+      x: 400,
+      y: 300
+    };
+    setCells([initialCell]);
   };
 
   return (
-    <div className="mutation-simulator" style={{ marginTop: '2rem' }}>
-      <h2>Mutation Simulator</h2>
-      <button onClick={handleMutate}>Simulate Mutation</button>
-      {mutatedSeq && (
-        <div style={{ marginTop: '1rem' }}>
-          <h4>Mutated Sequence:</h4>
-          <textarea
-            readOnly
-            rows={4}
-            value={mutatedSeq}
-            style={{ width: '100%', fontFamily: 'monospace' }}
-          />
+    <div className="mutation-simulator-container">
+      <h2>Cell Division & Mutation Simulator</h2>
+      
+      <div className="simulator-controls">
+        <button 
+          onClick={startSimulation} 
+          disabled={isRunning && !isPaused}
+          className="control-btn start-btn"
+        >
+          {generation >= MAX_GENERATIONS ? 'Restart' : 'Start'}
+        </button>
+        <button 
+          onClick={pauseSimulation} 
+          disabled={!isRunning}
+          className="control-btn pause-btn"
+        >
+          {isPaused ? 'Resume' : 'Pause'}
+        </button>
+        <button 
+          onClick={resetSimulation}
+          className="control-btn reset-btn"
+        >
+          Reset
+        </button>
+      </div>
+
+      <div className="simulator-info">
+        <div className="info-item">
+          <span className="info-label">Generation:</span>
+          <span className="info-value">{generation}/{MAX_GENERATIONS}</span>
         </div>
-      )}
+        <div className="info-item">
+          <span className="info-label">Total Cells:</span>
+          <span className="info-value">{cells.length}</span>
+        </div>
+        <div className="info-item">
+          <span className="info-label">Total Mutations:</span>
+          <span className="info-value">{mutationCount}</span>
+        </div>
+        <div className="info-item">
+          <span className="info-label">Tumor Cells:</span>
+          <span className="info-value tumor-count">
+            {cells.filter(c => c.isTumor).length}
+          </span>
+        </div>
+      </div>
+
+      <div className="legend">
+        <div className="legend-item">
+          <div className="legend-circle normal"></div>
+          <span>Normal Cell</span>
+        </div>
+        <div className="legend-item">
+          <div className="legend-circle mutated"></div>
+          <span>Mutated Cell</span>
+        </div>
+        <div className="legend-item">
+          <div className="legend-circle tumor"></div>
+          <span>Tumor Cell (5+ mutations)</span>
+        </div>
+      </div>
+
+      <svg 
+        ref={svgRef} 
+        width="800" 
+        height="600"
+        className="simulation-canvas"
+      />
     </div>
   );
 };

@@ -1,12 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SeqViz } from "seqviz"
-import './index.css'
 import DnaInput from "./components/DnaInput"
 import Header from './components/Header'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import DnaVisualizer from './components/DnaVisualizer'
 import ParameterControl from './components/ParameterControls'
+import MutationSimulator from './components/MutationSimulator'
+/*import TumorVisualizer from './components/TumorVisualizer'*/
 const root = createRoot(document.getElementById("root")) 
 
 import React, { useState } from 'react';
@@ -14,66 +15,61 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import './App.css';
 
-// Load the 3D model using drei's useGLTF hook
-function TumorModel(props) {
-  const { scene } = useGLTF('/workspaces/dnavisualizer/dnavisualizer/src/brain_tumor.glb'); // Your 3D model file
-  return <primitive object={scene} {...props} />;
-}
-
 function App() {
-  // Sample DNA sequence for visualization
-  const [dnaSequence, setDnaSequence] = useState(
-    'TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCTTTCGGTGGACCGGTCGCTAGGGACCCAGATTTTCA'
-  );
+  const [sequence, setSequence] = useState('');
+  const [mutationRate, setMutationRate] = useState(10);
+  const [carcinogenLevel, setCarcinogenLevel] = useState(5);
+  const [numCodons, setNumCodons] = useState(331);
+  const [simulationData, setSimulationData] = useState(null);
+  const [received, setReceived] = useState(false);
 
-  // Annotations to highlight a specific area of the DNA
-  const [annotations, setAnnotations] = useState([
-    {
-      name: 'oncogene',
-      start: 10,
-      end: 20,
-      direction: 1,
-      color: 'red'
-    }
-  ]);
+  const handleSequenceLoaded = (seq) => {
+    setSequence(seq);
+  };
 
-  // Simulate a click event that highlights a mutation on both the sequence and the 3D model
-  const handleTumorClick = () => {
-    alert('Simulating a click on the 3D tumor model to highlight a DNA segment.');
-    setAnnotations([
-      { name: 'activated_region', start: 40, end: 50, direction: 1, color: 'magenta' }
-    ]);
+  const handleSimulationData = (data) => {
+    setSimulationData(data);
   };
 
   return (
     <div className="App">
-      <header className="App-header">
-        <h1>Tumor Genomics Visualizer</h1>
-      </header>
-      <div className="visualizer-container">
-        <div className="canvas-container">
-          <Canvas camera={{ position: [0, 0, 5], fov: 60 }}>
-            <ambientLight intensity={0.5} />
-            <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-            <pointLight position={[-10, -10, -10]} />
-            <TumorModel onClick={handleTumorClick} />
-            <OrbitControls />
-          </Canvas>
-          <div className="model-info">Click the tumor to highlight a mutation.</div>
-        </div>
-        <div className="sequence-container">
-          <h2>DNA Sequence</h2>
-          <SeqViz
-            name="Tumor DNA"
-            seq={dnaSequence}
-            annotations={annotations}
-            style={{ height: '500px' }}
+      <Header />
+      
+      <main className="main-content">
+        <div className="input-section" style={{ display: 'flex', justifyContent: 'center',
+    paddingLeft: '5%', paddingRight: '5%', paddingBottom: '2%', paddingTop: '2%', 
+    width: '100%'  }}>
+          <DnaInput 
+            onSequenceLoaded={handleSequenceLoaded}
+            numCodons={numCodons}
+            setCodons={setNumCodons}
+            setSeq={setSequence}
           />
-          <div className="sequence-info">
-            <p>Highlighted annotations correspond to detected mutations.</p>
-          </div>
+          
+          <ParameterControl 
+            mutationRate={mutationRate}
+            carcinogenLevel={carcinogenLevel}
+            setMutationRate={setMutationRate}
+            setCarcinogenLevel={setCarcinogenLevel}
+          />
         </div>
-      </div>
+        <div style={{ width: '100%', paddingLeft: '5%', paddingRight: '5%' }}>
+            <DnaVisualizer 
+              sequence={sequence}
+              mutationRate={mutationRate}
+              carcinogenLevel={carcinogenLevel}
+              setReceived={setReceived}
+            />
+            </div>
+          {received && (
+            <MutationSimulator 
+              sequence={sequence}
+              mutationRate={mutationRate}
+              carcinogenLevel={carcinogenLevel}
+              onSimulationData={handleSimulationData}
+            />
+        )}
+      </main>
     </div>
   );
 }

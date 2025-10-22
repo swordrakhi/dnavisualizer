@@ -11,6 +11,7 @@ const getApiKey = () => {
 const ai = new GoogleGenAI({ apiKey: getApiKey() });
 
 export const findDnaPatterns = async (sequence, mutationRate, carcinogenLevel) => {
+  console.log('Analyzing sequence with mutation rate:', mutationRate, 'and carcinogen level:', carcinogenLevel);
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.0-flash-lite",

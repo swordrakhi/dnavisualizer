@@ -31,18 +31,24 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
   const stopCodons = ['TAA', 'TAG', 'TGA'];
 
   const randomSeq = () => {
-    let sequence = 'ATG';
-    const numberOfCodons = numCodons; // Generate 331 codons
-    for (let i = 0; i < numberOfCodons; i++) {
-      const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
-      sequence += randomCodon;
+    if(codonValue == 0){
+      setError('Number of codons must be at least 2 (for start and stop codons)');
+      return;
     }
-    const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
-    sequence += stopCodon;
-    
-    setTextInput(sequence);
-    setError('');
-  }
+    else{
+      let sequence = 'ATG';
+      const numberOfCodons = codonValue; // Generate 331 codons
+      for (let i = 0; i < numberOfCodons; i++) {
+        const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
+        sequence += randomCodon;
+      }
+      const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
+      sequence += stopCodon;
+      
+      setTextInput(sequence);
+      setError('');
+    }
+  };
 
   const validateDnaSequence = (sequence) => {
     const validNucleotides = /^[ATCG]+$/i;
@@ -69,7 +75,10 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
     else{
     onSequenceLoaded(textInput.toUpperCase());
     }
+    console.log('Sequence loaded:', textInput.toUpperCase());
   };
+
+
   const handleCodonChange = (event) => {
     setCodonValue(event.target.value);
   };

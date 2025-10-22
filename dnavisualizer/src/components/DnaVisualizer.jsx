@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import { findDnaPatterns } from '/workspaces/dnavisualizer/dnavisualizer/src/dnaUtils.js'
 
-const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
+const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel, setReceived }) => {
   const [dynamicAnnotations, setAnnotations] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -16,11 +16,15 @@ const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
         return;
       }
     const analyzeSequence = async () => {
+      console.log('Starting sequence analysis...');
       try {
         setIsLoading(true);
+        setReceived(false);
         setError(null);
         const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase(), mutationRate, carcinogenLevel);
         setAnnotations(aiAnnotations);
+        setReceived(true);
+        console.log("Hello");
       } catch (err) {
         setError('Failed to analyze sequence');
         console.error(err);
