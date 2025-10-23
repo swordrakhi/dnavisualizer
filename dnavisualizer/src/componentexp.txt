@@ -1,8 +1,467 @@
+/* DnaInput.css */
+.dna-input-container {
+  background: #2c2d30;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
+  margin-right: 5%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 50%;
+}
 
-{
-type: uploaded file
-fileName: DnaInput.jsx
-fullContent:
+.dna-input-container h2 {
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.75rem;
+  letter-spacing: 0.5px;
+}
+
+.text-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.text-input-form textarea, .text-input-form input[type="number"] {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  resize: vertical;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+.text-input-form textarea:focus, .text-input-form input[type="number"]:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.submitSeq {
+  padding: 0.75rem 1.5rem;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submitSeq:hover {
+  background: #1b9d4b;
+  transform: translateY(-1px);
+}
+
+.random {
+  background-color: #3b82f6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.random:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.error-message {
+  color: #ef4444;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 6px;
+}
+.loading-message {
+  color: #2c2d30;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+h4{
+  color: #ccc;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+.green-circle-button {
+  display: 'block';
+  margin-top: 10px;
+  background-color: #1b9d4b;
+  font-weight: bold;
+  color: #ccc; 
+  border-radius: 50%; 
+  padding: 15px;
+  width: 50px; 
+  height: 50px; 
+  justify-content: center;
+  align-items: center; 
+  border: none; 
+  cursor: pointer; 
+  outline: none; 
+}
+.reset{
+  background-color: #ef4444;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ParameterControl.css */
+.parameter-control-container {
+  background-color: #2c2d30;
+  padding: 1.5rem;
+  border-radius: 12px;
+  color: #e2e8f0;
+  margin: 2rem auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  width: 50%;
+}
+
+.parameter-control-container h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.slider-group label {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  accent-color: #3b82f6;
+}
+
+/* Header.css */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+}
+
+header {
+    height: 90px;
+    background-color: #21222A;
+    padding: 30px 25px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+nav > img {
+    width: 40px;
+    margin-right: 10px;
+}
+
+nav > span {
+    color: #eaf5f8;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* MutationSimulator.css */
+.mutation-simulator-container {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.mutation-simulator-container h2 {
+  color: #f8fafc;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.simulator-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.control-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.pause-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.pause-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.reset-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.simulator-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-label {
+  color: #94a3b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tumor-count {
+  color: #ef4444;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.legend-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+.legend-circle.normal {
+  background: #10b981;
+  border-color: #059669;
+}
+
+.legend-circle.mutated {
+  background: #f59e0b;
+  border-color: #d97706;
+}
+
+.legend-circle.tumor {
+  background: radial-gradient(circle, #ef4444 0%, #991b1b 100%);
+  border-color: #dc2626;
+}
+
+.simulation-canvas {
+  background: #0f172a;
+  border-radius: 8px;
+  border: 2px solid #1e293b;
+  display: block;
+  margin: 0 auto;
+}
+
+/* App.css */
+:root {
+  --background-dark: #1a1b1e;
+  --surface-dark: #2c2d30;
+  --primary-dark: #3b82f6;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent: #60a5fa;
+  --error: #ef4444;
+  --success: #22c55e;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #1a1b1e;
+  color: #e2e8f0;
+}
+
+main {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+
+.visualization-section,
+.stats-section {
+  background: #2c2d30;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* seqviz.css */
+.app-container {
+  min-height: 100vh;
+  background: var(--background-dark);
+  padding: 20px;
+}
+
+.seqviz-wrapper {
+  margin: 20px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.seqviz-container {
+  background: #1a1b1e;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.seqviz-container h2 {
+  color: #e2e8f0;
+  margin: 0;
+  padding: 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  background: #2c2d30;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seqviz-content {
+  background: #F0F0F0;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .seqviz-wrapper {
+    padding: 0 10px;
+  }
+  
+  .seqviz-container {
+    padding: 0;
+  }
+  
+  .seqviz-content {
+    padding: 16px;
+  }
+}
+.la-vz-linear-scroller{
+  overflow: hidden !important;
+}
+
+```
+// Header.jsx
+import React from 'react'
+import logo from '/workspaces/dnavisualizer/dnavisualizer/src/assets/image.png'
+import '/workspaces/dnavisualizer/dnavisualizer/src/Header.css'
+
+export default function Header() {
+  return (
+    <header>
+            <nav>
+                <img src={logo} alt="React logo" />
+                <span>DNA Visualizer</span>
+            </nav>
+        </header>
+  )
+}
+
+// DnaInput.jsx
 import React, { useState } from 'react';
 import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 
@@ -36,18 +495,24 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
   const stopCodons = ['TAA', 'TAG', 'TGA'];
 
   const randomSeq = () => {
-    let sequence = 'ATG';
-    const numberOfCodons = numCodons; // Generate 331 codons
-    for (let i = 0; i < numberOfCodons; i++) {
-      const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
-      sequence += randomCodon;
+    if(codonValue == 0){
+      setError('Number of codons must be at least 2 (for start and stop codons)');
+      return;
     }
-    const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
-    sequence += stopCodon;
-    
-    setTextInput(sequence);
-    setError('');
-  }
+    else{
+      let sequence = 'ATG';
+      const numberOfCodons = codonValue; // Generate 331 codons
+      for (let i = 0; i < numberOfCodons; i++) {
+        const randomCodon = validCodons[Math.floor(Math.random() * validCodons.length)];
+        sequence += randomCodon;
+      }
+      const stopCodon = stopCodons[Math.floor(Math.random() * stopCodons.length)];
+      sequence += stopCodon;
+      
+      setTextInput(sequence);
+      setError('');
+    }
+  };
 
   const validateDnaSequence = (sequence) => {
     const validNucleotides = /^[ATCG]+$/i;
@@ -74,7 +539,10 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
     else{
     onSequenceLoaded(textInput.toUpperCase());
     }
+    console.log('Sequence loaded:', textInput.toUpperCase());
   };
+
+
   const handleCodonChange = (event) => {
     setCodonValue(event.target.value);
   };
@@ -116,64 +584,18 @@ const setCodon = () => {
   );
 };
 export default DnaInput;
-}
-{
-type: uploaded file
-fileName: ParameterControls.jsx
-fullContent:
-// ParameterControl.jsx
-import React from "react";
-import "/workspaces/dnavisualizer/dnavisualizer/src/ParameterControl.css";
 
-const ParameterControl = ({ mutationRate, carcinogenLevel, setMutationRate, setCarcinogenLevel }) => {
-  return (
-    <div className="parameter-control-container">
-      <h2>Parameter Controls</h2>
-
-      <div className="slider-group">
-        <label htmlFor="mutationRate">Mutation Rate: {mutationRate}%</label>
-        <input
-          id="mutationRate"
-          type="range"
-          min="0"
-          max="100"
-          value={mutationRate}
-          onChange={(e) => setMutationRate(Number(e.target.value))}
-        />
-      </div>
-
-      <div className="slider-group">
-        <label htmlFor="carcinogenLevel">Carcinogen Level: {carcinogenLevel}%</label>
-        <input
-          id="carcinogenLevel"
-          type="range"
-          min="0"
-          max="100"
-          value={carcinogenLevel}
-          onChange={(e) => setCarcinogenLevel(Number(e.target.value))}
-        />
-      </div>
-    </div>
-  );
-};
-
-export default ParameterControl;
-
-}
-{
-type: uploaded file
-fileName: DnaVisualizer.jsx
-fullContent:
+// DnaVisualizer.jsx
 import { SeqViz } from "seqviz"
 import { useState, useEffect, useRef } from 'react'
 import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import { findDnaPatterns } from '/workspaces/dnavisualizer/dnavisualizer/src/dnaUtils.js'
 
-const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
+const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel, setReceived }) => {
   const [dynamicAnnotations, setAnnotations] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-  const displaySequence = sequence || 'taccataagcttcgtacccttaggtctctcgcgttttgatggcgctgacaagtcagtactttgagcatgcgatcgatactggccgcgagaagtgtcctagactagtactggatgccagtggtcacgatacaaagctggcgttttcagtagcgccttaccgaaggataaaagttcaccacggagcaggcaactacctcggaggtccggggcaccctagacgctcagaggacagagcgatacacacggccctgattcgtttccggacgggttcccgacccggcctctctgtcggggttgggcttgtatgtaagtccgacataatcttgccaagtatgtagccggcctctgctttcaacaccacatttaatgtctgcaatatgtgatttttgcgtcgtgtcaacgctttgttaggcacgtctcgacataagtacccctccctataaaatattgtcaagggtctgacgccaccgcccacaaggccgtcattgcgaaggcgactatccagatcttatcttaagacaatgcgaccatctcttaattgatctgtgctagggcgtctagtaaaagactatgctggcagtaacgtgtcgcggaacctacatcgcttaagaacacacaccctctgtctactgcggatgacctcaaccgctagggtagtcggatgataacctgacaacgacgtttgctcgaaggaacaaagcatagacccggcagaaaaacgatggccttaccgcctagggcgtaaatcgtggcacagacagcaaaatcacgaaggatatatggttcccccagtacgggaacgcatcactcaagcacctacttagagacatccttgaagcgttcgttcaggggaccatgtaaatgccggtagctgcactgcagattacgtcggatctagcacagttttgccggtctgataaccttgaagctagtgagtgaatcaactcattatggtggatgcataccgaagggctcgttccctgatgcgtcagtattctt'
+  const displaySequence = sequence || 'taccataagcttcgtacccttaggtctctcgcgttttgatggcgctgacaagtcagtactttgagcatgcgatcgatactggccgcgagaagtgtcctagactagtactggatgccagtggtcacgatacaaagctggcgttttcagtagcgccttaccgaaggataaaagttcaccacggagcaggcaactacctcggaggtccggggcaccctagacgctcagaggacagagcgatacacacggccctgattcgtttccggacgggttcccgacccggcctctctgtcggggttgggcttgtatgtaagtccgacataatcttgccaagtatgtagccggcctctgctttcaacaccacatttaatgtctgcaatatgtgatttttgcgtcgtgtcaacgctttgttaggcacgtctcgacataagtacccctccctataaaatattgtcaagggtctgacgccaccgcccacaaggccgtcattgcgaaggcgactatccagatcttatcttaagacaatgcgaccatctcttaattgatctgtgctagggcgtctagtaaaagactatgctggcagtaacgtgtcgcggaacctacatcgcttaagaacacacaccctctgtctactgcggatgacctcaaccgctagggtagtcggatgataacctgacaacgacgtttgctcgaaggaacaaagcatagacccggcagaaaaacgatggccttaccgcctagggcgtaaatcgtggcacagacagcaaaatcacgaaggatatatggttcccccagtacgggaacgcatcactcaagcacctacttagagacatccttgaagcgttcgttcaggggaccatgtaaatgccggtagctgcactgcagattacgtcggatctagcacagttttgccggtctgataaccttgaagctagtgagtgaatcaacttcattatggtggatgcataccgaagggctcgttccctgatgcgtcagtattctt'
   //const dynamicAnnotations = findDnaPatterns(displaySequence.toUpperCase());
   const isFirstRender = useRef(true);
     useEffect(() => {
@@ -182,11 +604,15 @@ const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
         return;
       }
     const analyzeSequence = async () => {
+      console.log('Starting sequence analysis...');
       try {
         setIsLoading(true);
+        setReceived(false);
         setError(null);
         const aiAnnotations = await findDnaPatterns(displaySequence.toUpperCase(), mutationRate, carcinogenLevel);
         setAnnotations(aiAnnotations);
+        setReceived(true);
+        console.log("Hello");
       } catch (err) {
         setError('Failed to analyze sequence');
         console.error(err);
@@ -251,23 +677,345 @@ const DnaVisualizer = ({ sequence, mutationRate, carcinogenLevel }) => {
 
 export default DnaVisualizer;
 
-}
-{
-type: uploaded file
-fileName: Header.jsx
-fullContent:
-import React from 'react'
-import logo from '/workspaces/dnavisualizer/dnavisualizer/src/assets/image.png'
-import '/workspaces/dnavisualizer/dnavisualizer/src/Header.css'
+// MutationSimulator.jsx
+import React, { useState, useEffect, useRef } from 'react';
+import * as d3 from 'd3';
+import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-export default function Header() {
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData }) => {
+  const [isRunning, setIsRunning] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [generation, setGeneration] = useState(0);
+  const [mutationCount, setMutationCount] = useState(0);
+  const [cells, setCells] = useState([]);
+  const svgRef = useRef(null);
+  const simulationRef = useRef(null);
+  const animationRef = useRef(null);
+
+  const MAX_GENERATIONS = 50;
+  const MUTATION_THRESHOLD = 5;
+
+  useEffect(() => {
+    if (!sequence) return;
+
+    const initialCell = {
+      id: 0,
+      generation: 0,
+      mutations: [],
+      sequence: sequence,
+      isTumor: false,
+      x: 400,
+      y: 300
+    };
+    setCells([initialCell]);
+  }, [sequence]);
+
+  useEffect(() => {
+    if (cells.length === 0 || !svgRef.current) return;
+
+    const svg = d3.select(svgRef.current);
+    const width = 800;
+    const height = 600;
+
+    svg.selectAll('*').remove();
+
+ 
+    const defs = svg.append('defs');
+    const gradient = defs.append('radialGradient')
+      .attr('id', 'tumor-gradient');
+    gradient.append('stop')
+      .attr('offset', '0%')
+      .attr('stop-color', '#ef4444');
+    gradient.append('stop')
+      .attr('offset', '100%')
+      .attr('stop-color', '#991b1b');
+
+
+    const links = [];
+    cells.forEach(cell => {
+      if (cell.parentId !== undefined) {
+        const parent = cells.find(c => c.id === cell.parentId);
+        if (parent) {
+          links.push({ source: parent, target: cell });
+        }
+      }
+    });
+
+
+    svg.append('g')
+      .selectAll('line')
+      .data(links)
+      .enter()
+      .append('line')
+      .attr('x1', d => d.source.x)
+      .attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x)
+      .attr('y2', d => d.target.y)
+      .attr('stroke', '#64748b')
+      .attr('stroke-width', 1)
+      .attr('stroke-opacity', 0.3);
+
+
+    const cellGroups = svg.append('g')
+      .selectAll('g')
+      .data(cells)
+      .enter()
+      .append('g')
+      .attr('transform', d => `translate(${d.x}, ${d.y})`);
+
+    cellGroups.append('circle')
+      .attr('r', d => d.isTumor ? 12 : 8)
+      .attr('fill', d => {
+        if (d.isTumor) return 'url(#tumor-gradient)';
+        const mutationRatio = d.mutations.length / MUTATION_THRESHOLD;
+        return d3.interpolate('#10b981', '#f59e0b')(mutationRatio);
+      })
+      .attr('stroke', d => d.isTumor ? '#dc2626' : '#059669')
+      .attr('stroke-width', d => d.isTumor ? 3 : 2)
+      .attr('opacity', 0.8);
+
+   
+    cellGroups.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', 4)
+      .attr('font-size', '10px')
+      .attr('fill', 'white')
+      .attr('font-weight', 'bold')
+      .text(d => d.mutations.length);
+
+  }, [cells]);
+
+  const applyMutation = (seq) => {
+    const mutationChance = (mutationRate / 100) + (carcinogenLevel / 200);
+    if (Math.random() > mutationChance) return { seq, mutated: false, position: -1 };
+
+    const nucleotides = ['A', 'T', 'C', 'G'];
+    const position = Math.floor(Math.random() * seq.length);
+    const currentBase = seq[position];
+    const newBase = nucleotides.filter(n => n !== currentBase)[Math.floor(Math.random() * 3)];
+    
+    const mutatedSeq = seq.slice(0, position) + newBase + seq.slice(position + 1);
+    console.log("New sequence: "+ mutatedSeq);
+    return { seq: mutatedSeq, mutated: true, position };
+  };
+
+  const simulateGeneration = () => {
+    if (!isRunning || isPaused) return;
+
+    setCells(prevCells => {
+      const newCells = [...prevCells];
+      const cellsToDivide = prevCells.filter(c => c.generation === generation);
+
+      cellsToDivide.forEach(cell => {
+
+        for (let i = 0; i < 2; i++) {
+          const mutation = applyMutation(cell.sequence);
+          const newMutations = mutation.mutated 
+            ? [...cell.mutations, { gen: generation + 1, pos: mutation.position }]
+            : cell.mutations;
+
+          const isTumor = newMutations.length >= MUTATION_THRESHOLD;
+          
+
+          const angle = (Math.PI * 2 * i / 2) + (Math.random() * 0.5);
+          const distance = 60 + (generation * 5);
+          const newX = cell.x + Math.cos(angle) * distance;
+          const newY = cell.y + Math.sin(angle) * distance;
+
+          const newCell = {
+            id: newCells.length,
+            parentId: cell.id,
+            generation: generation + 1,
+            mutations: newMutations,
+            sequence: mutation.seq,
+            isTumor,
+            x: Math.max(50, Math.min(750, newX)),
+            y: Math.max(50, Math.min(550, newY))
+          };
+
+          newCells.push(newCell);
+
+          if (mutation.mutated) {
+            setMutationCount(prev => prev + 1);
+          }
+        }
+      });
+
+      return newCells;
+    });
+
+    setGeneration(prev => prev + 1);
+  };
+
+  useEffect(() => {
+    if (isRunning && !isPaused && generation < MAX_GENERATIONS) {
+      animationRef.current = setTimeout(simulateGeneration, 800);
+    } else if (generation >= MAX_GENERATIONS) {
+      setIsRunning(false);
+    }
+
+    return () => {
+      if (animationRef.current) {
+        clearTimeout(animationRef.current);
+      }
+    };
+  }, [isRunning, isPaused, generation]);
+
+  useEffect(() => {
+    if (onSimulationData) {
+      const tumorCells = cells.filter(c => c.isTumor).length;
+      const normalCells = cells.filter(c => !c.isTumor).length;
+      onSimulationData({
+        generation,
+        totalCells: cells.length,
+        tumorCells,
+        normalCells,
+        mutationCount,
+        tumorPercentage: cells.length > 0 ? ((tumorCells / cells.length) * 100).toFixed(1) : 0
+      });
+    }
+  }, [cells, generation, mutationCount]);
+
+  const startSimulation = () => {
+    if (generation >= MAX_GENERATIONS) {
+      resetSimulation();
+    }
+    setIsRunning(true);
+    setIsPaused(false);
+  };
+
+  const pauseSimulation = () => {
+    setIsPaused(!isPaused);
+  };
+
+  const resetSimulation = () => {
+    setIsRunning(false);
+    setIsPaused(false);
+    setGeneration(0);
+    setMutationCount(0);
+    const initialCell = {
+      id: 0,
+      generation: 0,
+      mutations: [],
+      sequence: sequence,
+      isTumor: false,
+      x: 400,
+      y: 300
+    };
+    setCells([initialCell]);
+  };
+
   return (
-    <header>
-            <nav>
-                <img src={logo} alt="React logo" />
-                <span>DNA Visualizer</span>
-            </nav>
-        </header>
-  )
-}
-}
+    <div className="mutation-simulator-container">
+      <h2>Cell Division & Mutation Simulator</h2>
+      
+      <div className="simulator-controls">
+        <button 
+          onClick={startSimulation} 
+          disabled={isRunning && !isPaused}
+          className="control-btn start-btn"
+        >
+          {generation >= MAX_GENERATIONS ? 'Restart' : 'Start'}
+        </button>
+        <button 
+          onClick={pauseSimulation} 
+          disabled={!isRunning}
+          className="control-btn pause-btn"
+        >
+          {isPaused ? 'Resume' : 'Pause'}
+        </button>
+        <button 
+          onClick={resetSimulation}
+          className="control-btn reset-btn"
+        >
+          Reset
+        </button>
+      </div>
+
+      <div className="simulator-info">
+        <div className="info-item">
+          <span className="info-label">Generation:</span>
+          <span className="info-value">{generation}/{MAX_GENERATIONS}</span>
+        </div>
+        <div className="info-item">
+          <span className="info-label">Total Cells:</span>
+          <span className="info-value">{cells.length}</span>
+        </div>
+        <div className="info-item">
+          <span className="info-label">Total Mutations:</span>
+          <span className="info-value">{mutationCount}</span>
+        </div>
+        <div className="info-item">
+          <span className="info-label">Tumor Cells:</span>
+          <span className="info-value tumor-count">
+            {cells.filter(c => c.isTumor).length}
+          </span>
+        </div>
+      </div>
+
+      <div className="legend">
+        <div className="legend-item">
+          <div className="legend-circle normal"></div>
+          <span>Normal Cell</span>
+        </div>
+        <div className="legend-item">
+          <div className="legend-circle mutated"></div>
+          <span>Mutated Cell</span>
+        </div>
+        <div className="legend-item">
+          <div className="legend-circle tumor"></div>
+          <span>Tumor Cell (5+ mutations)</span>
+        </div>
+      </div>
+
+      <svg 
+        ref={svgRef} 
+        width="800" 
+        height="600"
+        className="simulation-canvas"
+      />
+    </div>
+  );
+};
+
+export default MutationSimulator;
+
+// ParameterControls.jsx
+// ParameterControl.jsx
+import React from "react";
+import "/workspaces/dnavisualizer/dnavisualizer/src/ParameterControl.css";
+
+const ParameterControl = ({ mutationRate, carcinogenLevel, setMutationRate, setCarcinogenLevel }) => {
+  return (
+    <div className="parameter-control-container">
+      <h2>Parameter Controls</h2>
+
+      <div className="slider-group">
+        <label htmlFor="mutationRate">Mutation Rate: {mutationRate}%</label>
+        <input
+          id="mutationRate"
+          type="range"
+          min="0"
+          max="100"
+          value={mutationRate}
+          onChange={(e) => setMutationRate(Number(e.target.value))}
+        />
+      </div>
+
+      <div className="slider-group">
+        <label htmlFor="carcinogenLevel">Carcinogen Level: {carcinogenLevel}%</label>
+        <input
+          id="carcinogenLevel"
+          type="range"
+          min="0"
+          max="100"
+          value={carcinogenLevel}
+          onChange={(e) => setCarcinogenLevel(Number(e.target.value))}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default ParameterControl;
+```
