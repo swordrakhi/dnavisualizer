@@ -14,6 +14,7 @@ import React, { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import './App.css';
+import './index.css';
 
 function App() {
   const [sequence, setSequence] = useState('');
@@ -32,12 +33,11 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className="background-container">
       <Header />
       
       <main className="main-content">
-        <div className="input-section" style={{ display: 'flex', justifyContent: 'center',
-    paddingLeft: '5%', paddingRight: '5%', paddingBottom: '2%', paddingTop: '2%', 
+        <div className="input-section" style={{ display: 'flex', justifyContent: 'center', 
     width: '100%'  }}>
           <DnaInput 
             onSequenceLoaded={handleSequenceLoaded}
@@ -53,7 +53,7 @@ function App() {
             setCarcinogenLevel={setCarcinogenLevel}
           />
         </div>
-        <div style={{ width: '100%', paddingLeft: '5%', paddingRight: '5%' }}>
+        <div style={{ width: '100%'}}>
             <DnaVisualizer 
               sequence={sequence}
               mutationRate={mutationRate}

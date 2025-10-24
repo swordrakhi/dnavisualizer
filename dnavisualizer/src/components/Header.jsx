@@ -7,7 +7,10 @@ export default function Header() {
     <header>
             <nav>
                 <img src={logo} alt="React logo" />
-                <span>DNA Visualizer</span>
+                <div className="title">
+                  <span>DNA Visualizer</span>
+                  <div className="subtitle">Mapping the Code of Life</div>
+                </div>
             </nav>
         </header>
   )

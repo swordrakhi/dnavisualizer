@@ -1,0 +1,400 @@
+/* Global */
+:root {
+  --bg-dark: #0f1115;
+  --surface: #1c1e24;
+  --surface-alt: #23262e;
+  --primary: #3b82f6;
+  --secondary: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --text-light: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --radius: 12px;
+  --transition: 0.3s ease;
+  --shadow-elevated: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 6px 18px rgba(59, 130, 246, 0.3);
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #10131a, #1b1f27);
+  height: 90px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+nav img {
+  width: 48px;
+  margin-right: 10px;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.6));
+}
+
+nav span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #eaf5f8;
+  letter-spacing: 1px;
+}
+
+/* DNA INPUT */
+.dna-input-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--border-light);
+  margin: 2rem auto;
+  max-width: 700px;
+  transition: var(--transition);
+}
+
+.dna-input-container:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.dna-input-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.text-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+textarea, input[type="number"] {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  color: var(--text-light);
+  padding: 1rem;
+  font-family: 'Monaco', monospace;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+textarea:focus, input[type="number"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+  outline: none;
+}
+
+.text-input-form button {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.submitSeq {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.submitSeq:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+}
+
+.random {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+.random:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+}
+
+.reset {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+}
+
+.reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+
+.green-circle-button {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+  transition: var(--transition);
+}
+
+.green-circle-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.6);
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* PARAMETER CONTROLS */
+.parameter-control-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  box-shadow: var(--shadow-elevated);
+}
+.parameter-control-container:hover {
+  box-shadow: var(--shadow-hover);
+}
+.parameter-control-container h2 {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slider-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* MUTATION SIMULATOR */
+.mutation-simulator-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--border-light);
+  padding: 2rem;
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+.mutation-simulator-container h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #22c55e, #3b82f6);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mutation-simulator-container:hover {
+  box-shadow: var(--shadow-hover);
+}
+.simulator-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.control-btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+.pause-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+.reset-btn {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+}
+
+.control-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.simulator-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  background: var(--surface-alt);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.info-value {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.tumor-count {
+  color: var(--danger);
+}
+
+/* SEQVIZ CONTAINER */
+.seqviz-container {
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+}
+.seqviz-container:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.seqviz-container h2 {
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.seqviz-content {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+/* Background Container */
+.background-container {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 20% 20%, #0f172a, #030712 90%);
+  color: #f1f5f9;
+  z-index: 0;
+}
+
+/* Floating Particle Layer */
+.background-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(34, 197, 94, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+  background-repeat: no-repeat;
+  animation: drift 30s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+/* Soft Moving Light Beams (like scanning DNA) */
+.background-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(59, 130, 246, 0.02) 0px,
+    rgba(59, 130, 246, 0.02) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.6;
+  animation: shimmer 20s linear infinite;
+  z-index: -2;
+}
+
+/* Particle Motion */
+@keyframes drift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+    transform: scale(1);
+  }
+  50% {
+    background-position: 30% 70%, 70% 30%, 60% 40%;
+    transform: scale(1.05);
+  }
+  100% {
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+    transform: scale(1);
+  }
+}
+
+/* Scanning shimmer movement */
+@keyframes shimmer {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 200% 200%;
+  }
+}
+/* DNA Strand Animation */
+.dna-strand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  animation: rotateStrand 20s linear infinite;
+} 
+@keyframes rotateStrand {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
