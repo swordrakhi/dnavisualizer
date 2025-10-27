@@ -12,13 +12,12 @@ header {
   width: 100%;
 }
 
-/* animated DNA pulse line */
 header::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 0;
-  width: 100%; /* keep within header bounds */
+  width: 100%;
   height: 2px;
   background: linear-gradient(90deg, transparent, #3b82f6, #22c55e, transparent);
   opacity: 0.4;
@@ -41,7 +40,6 @@ header::before {
   }
 }
 
-/* soft background glow */
 header::after {
   content: "";
   position: absolute;
@@ -53,7 +51,6 @@ header::after {
   pointer-events: none;
 }
 
-/* NAV LAYOUT */
 nav {
   position: relative;
   display: flex;
@@ -70,7 +67,7 @@ nav {
 nav > img {
   width: 48px;
   height: 48px;
-  margin-right: 12px;
+  margin-right: 16px;
   filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6));
   transition: transform 0.4s ease, filter 0.4s ease;
 }
@@ -89,7 +86,10 @@ nav > .title {
 
 nav > .title span {
   color: #eaf5f8;
-  font-size: 1.6rem;
+  font-family: 'Granjon Roman';
+  src: url('/workspaces/dnavisualizer/dnavisualizer/src/Granjon_Roman.otf') format('otf');
+  font-size: 2.5rem;
+  font-weight: 1000;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
@@ -108,7 +108,6 @@ nav > .subtitle {
   margin-top: 4px;
 }
 
-/* SAFETY: prevent any child overflow */
 header *,
 nav * {
   max-width: 100%;

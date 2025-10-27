@@ -8,8 +8,8 @@ export default function Header() {
             <nav>
                 <img src={logo} alt="React logo" />
                 <div className="title">
-                  <span>DNA Visualizer</span>
-                  <div className="subtitle">Mapping the Code of Life</div>
+                  <span>GENEX<span style={{fontSize: '1rem'}}>.ai</span></span>
+  
                 </div>
             </nav>
         </header>
