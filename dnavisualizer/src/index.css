@@ -1,4 +1,4 @@
-/* Global */
+
 :root {
   --bg-dark: #0f1115;
   --surface: #1c1e24;
@@ -24,7 +24,7 @@ body {
   line-height: 1.6;
 }
 
-/* HEADER */
+
 header {
   background: linear-gradient(135deg, #10131a, #1b1f27);
   height: 90px;
@@ -47,7 +47,7 @@ nav span {
   letter-spacing: 1px;
 }
 
-/* DNA INPUT */
+
 .dna-input-container {
   background: var(--surface);
   border-radius: var(--radius);
@@ -169,7 +169,6 @@ textarea:focus, input[type="number"]:focus {
   font-size: 0.9rem;
 }
 
-/* PARAMETER CONTROLS */
 .parameter-control-container {
   background: var(--surface);
   border-radius: var(--radius);
@@ -204,7 +203,6 @@ input[type="range"] {
   cursor: pointer;
 }
 
-/* MUTATION SIMULATOR */
 .mutation-simulator-container {
   background: var(--surface);
   border-radius: var(--radius);
@@ -289,7 +287,6 @@ input[type="range"] {
   color: var(--danger);
 }
 
-/* SEQVIZ CONTAINER */
 .seqviz-container {
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
@@ -314,7 +311,7 @@ input[type="range"] {
   padding: 1.5rem;
   border-top: 1px solid var(--border-light);
 }
-/* Background Container */
+
 .background-container {
   position: relative;
   min-height: 100vh;

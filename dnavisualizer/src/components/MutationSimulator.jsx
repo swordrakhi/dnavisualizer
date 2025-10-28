@@ -8,12 +8,14 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   const [generation, setGeneration] = useState(0);
   const [mutationCount, setMutationCount] = useState(0);
   const [cells, setCells] = useState([]);
+  const [selectedCell, setSelectedCell] = useState(null);
+
   const svgRef = useRef(null);
-  const simulationRef = useRef(null);
   const animationRef = useRef(null);
 
   const MAX_GENERATIONS = 50;
   const MUTATION_THRESHOLD = 5;
+
 
   useEffect(() => {
     if (!sequence) return;
@@ -30,6 +32,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     setCells([initialCell]);
   }, [sequence]);
 
+
   useEffect(() => {
     if (cells.length === 0 || !svgRef.current) return;
 
@@ -39,16 +42,11 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
     svg.selectAll('*').remove();
 
- 
+
     const defs = svg.append('defs');
-    const gradient = defs.append('radialGradient')
-      .attr('id', 'tumor-gradient');
-    gradient.append('stop')
-      .attr('offset', '0%')
-      .attr('stop-color', '#ef4444');
-    gradient.append('stop')
-      .attr('offset', '100%')
-      .attr('stop-color', '#991b1b');
+    const gradient = defs.append('radialGradient').attr('id', 'tumor-gradient');
+    gradient.append('stop').attr('offset', '0%').attr('stop-color', '#ef4444');
+    gradient.append('stop').attr('offset', '100%').attr('stop-color', '#991b1b');
 
 
     const links = [];
@@ -60,7 +58,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
         }
       }
     });
-
 
     svg.append('g')
       .selectAll('line')
@@ -92,9 +89,13 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       })
       .attr('stroke', d => d.isTumor ? '#dc2626' : '#059669')
       .attr('stroke-width', d => d.isTumor ? 3 : 2)
-      .attr('opacity', 0.8);
+      .attr('opacity', 0.8)
+      .style('cursor', 'pointer')
+      .on('click', (event, d) => {
+        setSelectedCell(d);
+      });
 
-   
+
     cellGroups.append('text')
       .attr('text-anchor', 'middle')
       .attr('dy', 4)
@@ -105,6 +106,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
   }, [cells]);
 
+
   const applyMutation = (seq) => {
     const mutationChance = (mutationRate / 100) + (carcinogenLevel / 200);
     if (Math.random() > mutationChance) return { seq, mutated: false, position: -1 };
@@ -113,9 +115,8 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     const position = Math.floor(Math.random() * seq.length);
     const currentBase = seq[position];
     const newBase = nucleotides.filter(n => n !== currentBase)[Math.floor(Math.random() * 3)];
-    
+
     const mutatedSeq = seq.slice(0, position) + newBase + seq.slice(position + 1);
-    console.log("New sequence: "+ mutatedSeq);
     return { seq: mutatedSeq, mutated: true, position };
   };
 
@@ -127,15 +128,13 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       const cellsToDivide = prevCells.filter(c => c.generation === generation);
 
       cellsToDivide.forEach(cell => {
-
         for (let i = 0; i < 2; i++) {
           const mutation = applyMutation(cell.sequence);
-          const newMutations = mutation.mutated 
+          const newMutations = mutation.mutated
             ? [...cell.mutations, { gen: generation + 1, pos: mutation.position }]
             : cell.mutations;
 
           const isTumor = newMutations.length >= MUTATION_THRESHOLD;
-          
 
           const angle = (Math.PI * 2 * i / 2) + (Math.random() * 0.5);
           const distance = 60 + (generation * 5);
@@ -154,10 +153,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
           };
 
           newCells.push(newCell);
-
-          if (mutation.mutated) {
-            setMutationCount(prev => prev + 1);
-          }
+          if (mutation.mutated) setMutationCount(prev => prev + 1);
         }
       });
 
@@ -173,13 +169,11 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     } else if (generation >= MAX_GENERATIONS) {
       setIsRunning(false);
     }
-
     return () => {
-      if (animationRef.current) {
-        clearTimeout(animationRef.current);
-      }
+      if (animationRef.current) clearTimeout(animationRef.current);
     };
   }, [isRunning, isPaused, generation]);
+
 
   useEffect(() => {
     if (onSimulationData) {
@@ -196,17 +190,14 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     }
   }, [cells, generation, mutationCount]);
 
+ 
   const startSimulation = () => {
-    if (generation >= MAX_GENERATIONS) {
-      resetSimulation();
-    }
+    if (generation >= MAX_GENERATIONS) resetSimulation();
     setIsRunning(true);
     setIsPaused(false);
   };
 
-  const pauseSimulation = () => {
-    setIsPaused(!isPaused);
-  };
+  const pauseSimulation = () => setIsPaused(!isPaused);
 
   const resetSimulation = () => {
     setIsRunning(false);
@@ -223,12 +214,23 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       y: 300
     };
     setCells([initialCell]);
+    setSelectedCell(null);
+  };
+
+  const highlightDifferences = (original, mutated) => {
+    if (!original || !mutated) return null;
+    return mutated.split('').map((base, i) => {
+      if (base !== original[i]) {
+        return <span key={i} style={{ color: 'red', fontWeight: 'bold' }}>{base}</span>;
+      }
+      return <span key={i}>{base}</span>;
+    });
   };
 
   return (
     <div className="mutation-simulator-container">
       <h2>Cell Division & Mutation Simulator</h2>
-      
+
       <div className="simulator-controls">
         <button 
           onClick={startSimulation} 
@@ -294,6 +296,31 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
         height="600"
         className="simulation-canvas"
       />
+
+      {selectedCell && (
+        <div className="cell-details">
+          <h3>Selected Cell Details</h3>
+          <p><strong>Cell ID:</strong> {selectedCell.id}</p>
+          <p><strong>Generation:</strong> {selectedCell.generation}</p>
+          <p><strong>Mutations:</strong> {selectedCell.mutations.length}</p>
+          {selectedCell.mutations.length > 0 && (
+            <p>
+              <strong>Mutation Positions:</strong>{' '}
+              {selectedCell.mutations.map(m => m.pos).join(', ')}
+            </p>
+          )}
+          <p><strong>Sequence:</strong></p>
+          <div style={{ fontFamily: 'monospace', background: 'rgba(0, 0, 0, 0.2)', padding: '8px',overflowX: 'auto' }}>
+            {highlightDifferences(sequence, selectedCell.sequence)}
+          </div>
+          <button
+            onClick={() => setSelectedCell(null)}
+            style={{ marginTop: '10px', background: '#475569', color: 'white', padding: '5px 10px', border: 'none', borderRadius: '4px' }}
+          >
+            Close
+          </button>
+        </div>
+      )}
     </div>
   );
 };
