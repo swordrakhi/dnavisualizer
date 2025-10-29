@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData }) => {
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent }) => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generation, setGeneration] = useState(0);
@@ -130,6 +130,10 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       cellsToDivide.forEach(cell => {
         for (let i = 0; i < 2; i++) {
           const mutation = applyMutation(cell.sequence);
+          if (mutation.mutated && onMutationEvent) {
+            onMutationEvent(mutation.position);
+          }
+
           const newMutations = mutation.mutated
             ? [...cell.mutations, { gen: generation + 1, pos: mutation.position }]
             : cell.mutations;

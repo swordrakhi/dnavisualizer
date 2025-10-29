@@ -15,51 +15,19 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import './App.css';
 import './index.css';
-
-function BackgroundParticles() {
-  const particles = Array.from({ length: 200 });
-
-  return (
-    <div className="dna-particles">
-      {particles.map((_, i) => {
-        const size = Math.random() * 6 + 4;
-        const duration = Math.random() * 8 + 12;
-        const delay = Math.random() * 10;
-        const color =
-          Math.random() > 0.5
-            ? 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' 
-            : 'radial-gradient(circle, #22c55e 0%, transparent 70%)';
-
-        return (
-          <div
-            key={i}
-            className="dna-particle"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              width: `${size}px`,
-              height: `${size}px`,
-              animationDuration: `${duration}s`,
-              animationDelay: `${delay}s`,
-              background: color,
-              filter: 'blur(0.4px)',
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
+import BackgroundParticles from './components/BackgroundParticles.jsx';
+import { useRef } from 'react';
 
 
 function App() {
   const [sequence, setSequence] = useState('');
+  const [mutationEvents, setMutationEvents] = useState([]);
   const [mutationRate, setMutationRate] = useState(10);
   const [carcinogenLevel, setCarcinogenLevel] = useState(5);
   const [numCodons, setNumCodons] = useState(331);
   const [simulationData, setSimulationData] = useState(null);
   const [received, setReceived] = useState(false);
-
+  const backgroundRef = useRef(<BackgroundParticles />);
   const handleSequenceLoaded = (seq) => {
     setSequence(seq);
   };
@@ -70,7 +38,7 @@ function App() {
 
   return (
     <div className="background-container">
-      <BackgroundParticles />
+      {backgroundRef.current}
       <Header />
       
       <main className="main-content">
@@ -95,6 +63,7 @@ function App() {
               sequence={sequence}
               mutationRate={mutationRate}
               carcinogenLevel={carcinogenLevel}
+              mutationEvents={mutationEvents}
               setReceived={setReceived}
             />
             </div>
@@ -103,7 +72,7 @@ function App() {
               sequence={sequence}
               mutationRate={mutationRate}
               carcinogenLevel={carcinogenLevel}
-              onSimulationData={handleSimulationData}
+              onMutationEvent={(pos) => setMutationEvents([pos])}
             />
         )}
       </main>
