@@ -17,6 +17,7 @@ import './App.css';
 import './index.css';
 import BackgroundParticles from './components/BackgroundParticles.jsx';
 import { useRef } from 'react';
+import TumorVisualizer from './components/TumorVisualizer.jsx'
 
 
 function App() {
@@ -68,12 +69,15 @@ function App() {
             />
             </div>
           {received && (
+            <div>
             <MutationSimulator 
               sequence={sequence}
               mutationRate={mutationRate}
               carcinogenLevel={carcinogenLevel}
               onMutationEvent={(pos) => setMutationEvents([pos])}
             />
+            <TumorVisualizer simulationData={simulationData} />
+            </div>
         )}
       </main>
     </div>
