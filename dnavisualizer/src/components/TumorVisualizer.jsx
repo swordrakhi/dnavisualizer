@@ -3,27 +3,64 @@ import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData }) => {
-  const chartRef = useRef(null);
-  const pieRef = useRef(null);
-  const timelineRef = useRef(null);
-  const [historyData, setHistoryData] = useState([]);
+  
 
   useEffect(() => {
-    if (!simulationData) return;
+    if (!simulationData || !pieRef.current) return;
 
-    setHistoryData(prev => {
-      const newData = [...prev, simulationData];
-      return newData.slice(-50);
-    });
+    const svg = d3.select(pieRef.current);
+    const width = 250;
+    const height = 250;
+    const radius = Math.min(width, height) / 2 - 10;
+
+    svg.selectAll('*').remove();
+
+    const g = svg.append('g')
+      .attr('transform', `translate(${width / 2},${height / 2})`);
+
+    const data = [
+      { label: 'Normal Cells', value: simulationData.normalCells, color: '#10b981' },
+      { label: 'Tumor Cells', value: simulationData.tumorCells, color: '#ef4444' }
+    ];
+
+    const pie = d3.pie()
+      .value(d => d.value)
+      .sort(null);
+
+    const arc = d3.arc()
+      .innerRadius(radius * 0.5)
+      .outerRadius(radius);
+
+    const arcs = g.selectAll('.arc')
+      .data(pie(data))
+      .enter()
+      .append('g')
+      .attr('class', 'arc');
+
+    arcs.append('path')
+      .attr('d', arc)
+      .attr('fill', d => d.data.color)
+      .attr('stroke', '#1e293b')
+      .attr('stroke-width', 2)
+      .style('opacity', 0.9);
+
+    arcs.append('text')
+      .attr('transform', d => `translate(${arc.centroid(d)})`)
+      .attr('text-anchor', 'middle')
+      .attr('fill', 'white')
+      .attr('font-size', '14px')
+      .attr('font-weight', 'bold')
+      .text(d => d.data.value > 0 ? d.data.value : '');
+
   }, [simulationData]);
 
-
+ 
   useEffect(() => {
-    if (historyData.length === 0 || !chartRef.current) return;
+    if (historyData.length === 0 || !timelineRef.current) return;
 
-    const svg = d3.select(chartRef.current);
+    const svg = d3.select(timelineRef.current);
     const width = 700;
-    const height = 300;
+    const height = 150;
     const margin = { top: 20, right: 30, bottom: 40, left: 50 };
 
     svg.selectAll('*').remove();
@@ -31,25 +68,15 @@ const TumorVisualizer = ({ simulationData }) => {
     const g = svg.append('g')
       .attr('transform', `translate(${margin.left},${margin.top})`);
 
-
     const xScale = d3.scaleLinear()
       .domain([0, d3.max(historyData, d => d.generation) || 1])
       .range([0, width - margin.left - margin.right]);
 
     const yScale = d3.scaleLinear()
-      .domain([0, d3.max(historyData, d => Math.max(d.totalCells, d.tumorCells)) || 1])
+      .domain([0, d3.max(historyData, d => d.mutationCount) || 1])
       .range([height - margin.top - margin.bottom, 0]);
 
-  
-    g.append('g')
-      .attr('class', 'grid')
-      .attr('opacity', 0.1)
-      .call(d3.axisLeft(yScale)
-        .tickSize(-(width - margin.left - margin.right))
-        .tickFormat('')
-      );
-
-
+   
     g.append('g')
       .attr('transform', `translate(0,${height - margin.top - margin.bottom})`)
       .call(d3.axisBottom(xScale).ticks(10))
@@ -59,13 +86,12 @@ const TumorVisualizer = ({ simulationData }) => {
     g.selectAll('.domain, .tick line')
       .style('stroke', '#475569');
 
-
     g.append('g')
-      .call(d3.axisLeft(yScale).ticks(8))
+      .call(d3.axisLeft(yScale).ticks(5))
       .selectAll('text')
       .style('fill', '#94a3b8');
 
-  
+   
     g.append('text')
       .attr('x', (width - margin.left - margin.right) / 2)
       .attr('y', height - margin.top - margin.bottom + 35)
@@ -81,61 +107,49 @@ const TumorVisualizer = ({ simulationData }) => {
       .style('text-anchor', 'middle')
       .style('fill', '#cbd5e1')
       .style('font-size', '12px')
-      .text('Cell Count');
+      .text('Cumulative Mutations');
 
-
-    const totalLine = d3.line()
+    const area = d3.area()
       .x(d => xScale(d.generation))
-      .y(d => yScale(d.totalCells))
+      .y0(height - margin.top - margin.bottom)
+      .y1(d => yScale(d.mutationCount))
       .curve(d3.curveMonotoneX);
-
-    const tumorLine = d3.line()
-      .x(d => xScale(d.generation))
-      .y(d => yScale(d.tumorCells))
-      .curve(d3.curveMonotoneX);
-
 
     g.append('path')
       .datum(historyData)
-      .attr('fill', 'none')
-      .attr('stroke', '#3b82f6')
-      .attr('stroke-width', 2.5)
-      .attr('d', totalLine);
+      .attr('fill', 'url(#mutation-gradient)')
+      .attr('d', area);
 
+    const defs = svg.append('defs');
+    const gradient = defs.append('linearGradient')
+      .attr('id', 'mutation-gradient')
+      .attr('x1', '0%')
+      .attr('y1', '0%')
+      .attr('x2', '0%')
+      .attr('y2', '100%');
 
-    g.append('path')
-      .datum(historyData)
-      .attr('fill', 'none')
-      .attr('stroke', '#ef4444')
-      .attr('stroke-width', 2.5)
-      .attr('d', tumorLine);
+    gradient.append('stop')
+      .attr('offset', '0%')
+      .attr('stop-color', '#f59e0b')
+      .attr('stop-opacity', 0.8);
 
-    
-    g.selectAll('.dot-total')
-      .data(historyData)
-      .enter()
-      .append('circle')
-      .attr('class', 'dot-total')
-      .attr('cx', d => xScale(d.generation))
-      .attr('cy', d => yScale(d.totalCells))
-      .attr('r', 3)
-      .attr('fill', '#3b82f6')
-      .attr('stroke', '#1e3a8a')
-      .attr('stroke-width', 1);
-
-    g.selectAll('.dot-tumor')
-      .data(historyData)
-      .enter()
-      .append('circle')
-      .attr('class', 'dot-tumor')
-      .attr('cx', d => xScale(d.generation))
-      .attr('cy', d => yScale(d.tumorCells))
-      .attr('r', 3)
-      .attr('fill', '#ef4444')
-      .attr('stroke', '#7f1d1d')
-      .attr('stroke-width', 1);
+    gradient.append('stop')
+      .attr('offset', '100%')
+      .attr('stop-color', '#f59e0b')
+      .attr('stop-opacity', 0.1);
 
   }, [historyData]);
+
+  if (!simulationData) {
+    return (
+      <div className="tumor-visualizer-container">
+        <h2>Tumor Growth Analytics</h2>
+        <div className="no-data-message">
+          Start the simulation to see tumor growth analytics
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="tumor-visualizer-container">

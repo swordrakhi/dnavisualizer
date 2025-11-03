@@ -74,6 +74,7 @@ function App() {
               sequence={sequence}
               mutationRate={mutationRate}
               carcinogenLevel={carcinogenLevel}
+              onSimulationData={handleSimulationData}
               onMutationEvent={(pos) => setMutationEvents([pos])}
             />
             <TumorVisualizer simulationData={simulationData} />
