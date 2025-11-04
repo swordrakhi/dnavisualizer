@@ -1,0 +1,190 @@
+.tumor-visualizer-container {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.tumor-visualizer-container h2 {
+  color: #f8fafc;
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.tumor-visualizer-container h3 {
+  color: #e2e8f0;
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.no-data-message {
+  text-align: center;
+  color: #94a3b8;
+  padding: 60px 20px;
+  font-size: 16px;
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 8px;
+  border: 2px dashed #334155;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #334155;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: #475569;
+}
+
+.stat-label {
+  color: #94a3b8;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.stat-value.tumor {
+  color: #ef4444;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.chart-section {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.legend-line {
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-line.total {
+  background: #3b82f6;
+}
+
+.legend-line.tumor {
+  background: #ef4444;
+}
+
+.pie-section {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.pie-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.pie-color.normal {
+  background: #10b981;
+}
+
+.pie-color.tumor {
+  background: #ef4444;
+}
+
+.timeline-section {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.chart-svg,
+.pie-svg,
+.timeline-svg {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-svg,
+  .timeline-svg {
+    width: 100%;
+    height: auto;
+  }
+}

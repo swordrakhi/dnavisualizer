@@ -22,6 +22,7 @@ import TumorVisualizer from './components/TumorVisualizer.jsx'
 
 function App() {
   const [sequence, setSequence] = useState('');
+  const [historyData, setHistoryData] = useState([]);
   const [mutationEvents, setMutationEvents] = useState([]);
   const [mutationRate, setMutationRate] = useState(10);
   const [carcinogenLevel, setCarcinogenLevel] = useState(5);
@@ -76,8 +77,13 @@ function App() {
               carcinogenLevel={carcinogenLevel}
               onSimulationData={handleSimulationData}
               onMutationEvent={(pos) => setMutationEvents([pos])}
+              historyData={historyData}
+              setHistoryData={setHistoryData}
             />
-            <TumorVisualizer simulationData={simulationData} />
+            <TumorVisualizer 
+              simulationData={simulationData}
+              historyData={historyData}
+            />
             </div>
         )}
       </main>

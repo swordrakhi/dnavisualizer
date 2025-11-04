@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent }) => {
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData}) => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generation, setGeneration] = useState(0);
@@ -179,20 +179,34 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   }, [isRunning, isPaused, generation]);
 
 
-  useEffect(() => {
-    if (onSimulationData) {
-      const tumorCells = cells.filter(c => c.isTumor).length;
-      const normalCells = cells.filter(c => !c.isTumor).length;
-      onSimulationData({
-        generation,
-        totalCells: cells.length,
-        tumorCells,
-        normalCells,
-        mutationCount,
-        tumorPercentage: cells.length > 0 ? ((tumorCells / cells.length) * 100).toFixed(1) : 0
-      });
-    }
-  }, [cells, generation, mutationCount]);
+
+
+
+
+
+useEffect(() => {
+  if (onSimulationData) {
+    const tumorCells = cells.filter(c => c.isTumor).length;
+    const normalCells = cells.filter(c => !c.isTumor).length;
+
+    const currentData = {
+      generation,
+      totalCells: cells.length,
+      tumorCells,
+      normalCells,
+      mutationCount,
+      tumorPercentage: cells.length > 0 ? ((tumorCells / cells.length) * 100).toFixed(1) : 0
+    };
+
+    onSimulationData(currentData);
+
+    setHistoryData(prev => [...prev, { generation, mutationCount }]);
+    console.log('History Data Updated: ', historyData);
+  }
+}, [cells, generation, mutationCount]);
+
+
+
 
  
   const startSimulation = () => {
