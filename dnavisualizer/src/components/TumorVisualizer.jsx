@@ -3,8 +3,10 @@ import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData, historyData }) => {
-  
 
+  const pieRef = useRef(null);
+  const chartRef = useRef(null);
+  const timelineRef = useRef(null);
   useEffect(() => {
     if (!simulationData || !pieRef.current) return;
 
@@ -12,6 +14,7 @@ const TumorVisualizer = ({ simulationData, historyData }) => {
     const width = 250;
     const height = 250;
     const radius = Math.min(width, height) / 2 - 10;
+
 
     svg.selectAll('*').remove();
 
