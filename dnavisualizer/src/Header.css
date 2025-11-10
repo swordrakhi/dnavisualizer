@@ -1,9 +1,8 @@
-/* Header.css */
 header {
-  position: relative;
+  position: fixed;
   height: 90px;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
-  overflow: hidden; /* prevents scrollbars */
+  overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
@@ -63,7 +62,7 @@ nav {
   box-sizing: border-box;
 }
 
-/* LOGO */
+
 nav > img {
   width: 48px;
   height: 48px;
@@ -77,7 +76,7 @@ nav > img:hover {
   filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.8));
 }
 
-/* TITLE TEXT */
+
 nav > .title {
   display: flex;
   flex-direction: column;

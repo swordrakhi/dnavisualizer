@@ -188,20 +188,25 @@ useEffect(() => {
   if (onSimulationData) {
     const tumorCells = cells.filter(c => c.isTumor).length;
     const normalCells = cells.filter(c => !c.isTumor).length;
+    const totalCells = cells.length;
 
     const currentData = {
       generation,
-      totalCells: cells.length,
+      totalCells,
       tumorCells,
       normalCells,
       mutationCount,
-      tumorPercentage: cells.length > 0 ? ((tumorCells / cells.length) * 100).toFixed(1) : 0
+      tumorPercentage: totalCells > 0 ? ((tumorCells / totalCells) * 100).toFixed(1) : 0
     };
 
     onSimulationData(currentData);
-
-    setHistoryData(prev => [...prev, { generation, mutationCount }]);
-    console.log('History Data Updated: ', historyData);
+    setHistoryData(prev => [...prev, {
+      generation,
+      mutationCount,
+      totalCells,
+      tumorCells,
+      normalCells
+    }]);
   }
 }, [cells, generation, mutationCount]);
 

@@ -188,3 +188,36 @@
     height: auto;
   }
 }
+
+.chart-svg path {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.2));
+}
+
+.normal-line {
+  opacity: 0.8;
+  stroke-linecap: round;
+}
+
+.tumor-line {
+  opacity: 0.8;
+  stroke-linecap: round;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin: 0 1rem;
+}
+
+.legend-line {
+  width: 20px;
+  height: 3px;
+  margin-right: 8px;
+  border-radius: 2px;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
