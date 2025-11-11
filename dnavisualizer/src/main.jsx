@@ -45,7 +45,7 @@ function App() {
       
       <main className="main-content">
         <div className="input-section" style={{ display: 'flex', justifyContent: 'center', 
-    width: '100%'  }}>
+    width: '100%',  marginTop: '90px'}}>
           <DnaInput 
             onSequenceLoaded={handleSequenceLoaded}
             numCodons={numCodons}

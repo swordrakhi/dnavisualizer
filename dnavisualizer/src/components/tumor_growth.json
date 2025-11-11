@@ -1,0 +1,97 @@
+{
+  "patient_id": "TCGA-BR-6804",
+  "cancer_type": "Breast Invasive Carcinoma",
+  "timeline": [
+    {
+      "generation": 0,
+      "timepoint": "Initial",
+      "totalCells": 100,
+      "tumorCells": 5,
+      "normalCells": 95,
+      "mutationCount": 2,
+      "keyMutations": ["TP53"],
+      "clones": [
+        {"id": 1, "size": 5, "mutations": ["TP53"], "color": "#ef4444"}
+      ]
+    },
+    {
+      "generation": 1,
+      "timepoint": "6 months",
+      "totalCells": 500,
+      "tumorCells": 150,
+      "normalCells": 350,
+      "mutationCount": 5,
+      "keyMutations": ["TP53", "BRCA1"],
+      "clones": [
+        {"id": 1, "size": 100, "mutations": ["TP53"], "color": "#ef4444"},
+        {"id": 2, "size": 50, "mutations": ["TP53", "BRCA1"], "color": "#f97316"}
+      ]
+    },
+    {
+      "generation": 2,
+      "timepoint": "12 months",
+      "totalCells": 2000,
+      "tumorCells": 1200,
+      "normalCells": 800,
+      "mutationCount": 12,
+      "keyMutations": ["TP53", "BRCA1", "EGFR", "KRAS"],
+      "clones": [
+        {"id": 1, "size": 400, "mutations": ["TP53"], "color": "#ef4444"},
+        {"id": 2, "size": 500, "mutations": ["TP53", "BRCA1"], "color": "#f97316"},
+        {"id": 3, "size": 300, "mutations": ["TP53", "BRCA1", "EGFR"], "color": "#fbbf24"}
+      ]
+    },
+    {
+      "generation": 3,
+      "timepoint": "18 months",
+      "totalCells": 5000,
+      "tumorCells": 4000,
+      "normalCells": 1000,
+      "mutationCount": 24,
+      "keyMutations": ["TP53", "BRCA1", "EGFR", "KRAS", "PIK3CA"],
+      "clones": [
+        {"id": 1, "size": 800, "mutations": ["TP53"], "color": "#ef4444"},
+        {"id": 2, "size": 1200, "mutations": ["TP53", "BRCA1"], "color": "#f97316"},
+        {"id": 3, "size": 1000, "mutations": ["TP53", "BRCA1", "EGFR"], "color": "#fbbf24"},
+        {"id": 4, "size": 1000, "mutations": ["TP53", "BRCA1", "EGFR", "KRAS"], "color": "#84cc16"}
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "gene": "TP53",
+      "description": "Tumor suppressor",
+      "generation": 0,
+      "frequency": 0.95,
+      "pathogenic": true
+    },
+    {
+      "gene": "BRCA1",
+      "description": "DNA repair",
+      "generation": 1,
+      "frequency": 0.45,
+      "pathogenic": true
+    },
+    {
+      "gene": "EGFR",
+      "description": "Growth signaling",
+      "generation": 2,
+      "frequency": 0.35,
+      "pathogenic": true
+    },
+    {
+      "gene": "KRAS",
+      "description": "Oncogene",
+      "generation": 2,
+      "frequency": 0.30,
+      "pathogenic": true
+    },
+    {
+      "gene": "PIK3CA",
+      "description": "PI3K pathway",
+      "generation": 3,
+      "frequency": 0.25,
+      "pathogenic": true
+    }
+  ]
+}

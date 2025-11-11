@@ -13,5 +13,9 @@ ParameterControls.js
 StatisticsPanel.js      
 EducationalInfo.js       
 Header.js
+TumorVisualizer.js  ← D3 charts, mutation plots
+LineageTree.js      ← D3 phylogeny of clones
+HeatmapViewer.js    ← Tissue spatial visualization
+tumor_growth.json
 )
 )
