@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '/workspaces/dnavisualizer/dnavisualizer/src/DnaInput.css';
 
-const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
+const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq, setReceived }) => {
   const [textInput, setTextInput] = useState('');
   const [error, setError] = useState('');
   const [codonValue, setCodonValue] = useState(0);
@@ -85,6 +85,9 @@ const DnaInput = ({ onSequenceLoaded, numCodons, setCodons, setSeq }) => {
 const setCodon = () => {
     setCodons(codonValue-2); // Subtract 2 for start and stop codons
   };
+  const setReceive = () => {
+    setReceived(true);
+  }
   const clearCache = () => {
     setTextInput('');
     setCodonValue(0);
@@ -107,7 +110,10 @@ const setCodon = () => {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingLeft: '20px' }}>
           <h4>Number of Codons</h4>
         <input type="number" name="codonCount" value={codonValue} onChange={handleCodonChange}/>
+        <div style={{ display: 'flex', flexDirection: 'row', marginTop: '10px' }}>
         <button type="button" onClick={setCodon} className='green-circle-button'>Set</button>
+        <button type="button" onClick={setReceive} className='red-circle-button'>Obey</button>
+        </div>
         </div>
         </div>
         <button className='random' type='button'  onClick={randomSeq}>Random DNA Sequence</button>

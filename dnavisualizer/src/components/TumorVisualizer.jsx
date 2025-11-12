@@ -2,11 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/TumorVisualizer.css';
 
-const TumorVisualizer = ({ simulationData, historyData }) => {
+const TumorVisualizer = ({ simulationData, historyData, onChildAction, onResetRequest}) => {
 
   const pieRef = useRef(null);
   const chartRef = useRef(null);
   const timelineRef = useRef(null);
+    useEffect(() => {
+    if (onResetRequest) {
+      pieRef.current = null;
+      chartRef.current = null;
+      timelineRef.current = null;
+    }
+  }, [onResetRequest]);
   useEffect(() => {
     if (!simulationData || !pieRef.current) return;
 
