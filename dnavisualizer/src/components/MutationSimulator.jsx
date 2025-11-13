@@ -10,6 +10,30 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   const [cells, setCells] = useState([]);
   const [selectedCell, setSelectedCell] = useState(null);
 
+  const resetSimulation = () => {
+    setIsRunning(false);
+    setIsPaused(false);
+    setGeneration(0);
+    setMutationCount(0);
+    const initialCell = {
+      id: 0,
+      generation: 0,
+      mutations: [],
+      sequence: sequence,
+      isTumor: false,
+      x: 400,
+      y: 300
+    };
+    setCells([initialCell]);
+    setSelectedCell(null);
+    
+    setTimeout(() => {
+      if (onReset) {
+        onReset();
+      }
+    }, 0);
+  };
+
   const svgRef = useRef(null);
   const animationRef = useRef(null);
 
@@ -222,26 +246,6 @@ useEffect(() => {
 
   const pauseSimulation = () => setIsPaused(!isPaused);
 
-  const resetSimulation = () => {
-    setIsRunning(false);
-    setIsPaused(false);
-    setGeneration(0);
-    setMutationCount(0);
-    const initialCell = {
-      id: 0,
-      generation: 0,
-      mutations: [],
-      sequence: sequence,
-      isTumor: false,
-      x: 400,
-      y: 300
-    };
-    setCells([initialCell]);
-    setSelectedCell(null);
-    if (onReset) {
-      onReset();
-    }
-  };
 
   const highlightDifferences = (original, mutated) => {
     if (!original || !mutated) return null;

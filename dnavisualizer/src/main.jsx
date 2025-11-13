@@ -7,7 +7,7 @@ import '/workspaces/dnavisualizer/dnavisualizer/src/seqviz.css'
 import DnaVisualizer from './components/DnaVisualizer'
 import ParameterControl from './components/ParameterControls'
 import MutationSimulator from './components/MutationSimulator'
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import './App.css';
@@ -15,7 +15,6 @@ import './index.css';
 import BackgroundParticles from './components/BackgroundParticles.jsx';
 import { useRef } from 'react';
 import TumorVisualizer from './components/TumorVisualizer.jsx'
-
 
 function App() {
   const [sequence, setSequence] = useState('');
@@ -29,23 +28,25 @@ function App() {
   const [resetTrigger, setResetTrigger] = useState(0);
   const backgroundRef = useRef(<BackgroundParticles />);
 
-  const handleSequenceLoaded = (seq) => {
+  const handleSequenceLoaded = useCallback((seq) => {
     setSequence(seq);
-  };
+  }, []);
 
-  const handleSimulationData = (data) => {
+  const handleSimulationData = useCallback((data) => {
     setSimulationData(data);
-  };
-
-  const handleReset = () => {
+  }, []);
+  const handleReset = useCallback(() => {
     setResetTrigger(prev => prev + 1);
-  };
+    setHistoryData([]);
+    setSimulationData(null);
+    setMutationEvents([]);
+  }, []);
 
-  const handleChildAction = (var1, var2, var3) => {
-    var1.current = null;
-    var2.current = null;
-    var3.current = null;
-  }
+  const handleChildAction = useCallback((var1, var2, var3) => {
+    if (var1?.current) var1.current = null;
+    if (var2?.current) var2.current = null;
+    if (var3?.current) var3.current = null;
+  }, []);
 
   return (
     <div className="background-container">
@@ -53,8 +54,12 @@ function App() {
       <Header />
       
       <main className="main-content">
-        <div className="input-section" style={{ display: 'flex', justifyContent: 'center', 
-    width: '100%',  marginTop: '90px'}}>
+        <div className="input-section" style={{ 
+          display: 'flex', 
+          justifyContent: 'center', 
+          width: '100%',  
+          marginTop: '90px'
+        }}>
           <DnaInput 
             onSequenceLoaded={handleSequenceLoaded}
             numCodons={numCodons}
@@ -70,17 +75,19 @@ function App() {
             setCarcinogenLevel={setCarcinogenLevel}
           />
         </div>
-        <div style={{ width: '100%'}}>
-            <DnaVisualizer 
-              sequence={sequence}
-              mutationRate={mutationRate}
-              carcinogenLevel={carcinogenLevel}
-              mutationEvents={mutationEvents}
-              setReceived={setReceived}
-            />
-            </div>
-          {received && (
-            <div>
+        
+        <div style={{ width: '100%' }}>
+          <DnaVisualizer 
+            sequence={sequence}
+            mutationRate={mutationRate}
+            carcinogenLevel={carcinogenLevel}
+            mutationEvents={mutationEvents}
+            setReceived={setReceived}
+          />
+        </div>
+
+        {received && (
+          <div>
             <MutationSimulator 
               sequence={sequence}
               mutationRate={mutationRate}
@@ -89,16 +96,14 @@ function App() {
               onMutationEvent={(pos) => setMutationEvents([pos])}
               historyData={historyData}
               setHistoryData={setHistoryData}
-              onChildAction={handleChildAction}
               onReset={handleReset}
             />
             <TumorVisualizer 
               simulationData={simulationData}
               historyData={historyData}
-              onChildAction={handleChildAction}
               onResetRequest={resetTrigger}
             />
-            </div>
+          </div>
         )}
       </main>
     </div>
@@ -106,7 +111,6 @@ function App() {
 }
 
 export default App;
-
 
 const root = createRoot(document.getElementById("root")) 
 root.render(
