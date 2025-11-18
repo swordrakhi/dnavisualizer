@@ -4,6 +4,7 @@ import LineageTree from './LineageTree';
 import MutationTimeline from './MutationTimeline';
 import { loadTumorData, convertSimulationToTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataLoader.js';
 import { processTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataProcesser.js';
+import Tumor3D from './Tumor3D';
 import '../TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest }) => {
@@ -15,7 +16,7 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
   const [cloneData, setCloneData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [useSimulation, setUseSimulation] = useState(false);
-
+  const [view3D, setView3D] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
@@ -33,7 +34,6 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
     loadData();
   }, []);
 
-
   useEffect(() => {
     if (initialHistoryData && initialHistoryData.length > 0) {
       setHistoryData(initialHistoryData);
@@ -45,10 +45,10 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
     }
   }, [initialHistoryData]);
 
-
   useEffect(() => {
     if (onResetRequest) {
       setUseSimulation(false);
+      setView3D(false);
       const reloadData = async () => {
         const data = await loadTumorData('local');
         if (data) {
@@ -62,7 +62,6 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
       reloadData();
     }
   }, [onResetRequest]);
-
 
   useEffect(() => {
     if (!simulationData && (!historyData || historyData.length === 0)) return;
@@ -276,38 +275,70 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
   return (
     <div className="tumor-visualizer-container">
       <div className="tumor-header">
-        <h2>Real Tumor Visualizer</h2>
-        {tumorData && (
-          <div className="patient-info">
-            <p><strong>Patient ID:</strong> {tumorData.patient_id}</p>
-            <p><strong>Cancer Type:</strong> {tumorData.cancer_type}</p>
-            <p><strong>Data Source:</strong> {useSimulation ? 'Simulation' : 'TCGA Database'}</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <h2>Real Tumor Visualizer</h2>
+            {tumorData && (
+              <div className="patient-info">
+                <p><strong>Patient ID:</strong> {tumorData.patient_id}</p>
+                <p><strong>Cancer Type:</strong> {tumorData.cancer_type}</p>
+                <p><strong>Data Source:</strong> {useSimulation ? 'Simulation' : 'TCGA Database'}</p>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-
-      <div className="visualizations">
-        <div className="chart-section">
-          <h3>Cell Population Over Time</h3>
-          <svg ref={chartRef} width={700} height={300} style={{
-            background: '#1a1b1e',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.1)'
-          }} />
-        </div>
-
-        <div className="pie-section">
-          <h3>Current Cell Composition</h3>
-          <svg ref={pieRef} width={300} height={300} style={{
-            background: '#1a1b1e',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.1)'
-          }} />
+          <button
+            onClick={() => setView3D(!view3D)}
+            style={{
+              padding: '10px 20px',
+              background: view3D ? '#6366f1' : '#475569',
+              color: '#e2e8f0',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontSize: '14px',
+              fontWeight: 'bold',
+              transition: 'all 0.3s'
+            }}
+          >
+            {view3D ? '2D View' : '3D View'}
+          </button>
         </div>
       </div>
 
-      {cloneData.length > 0 && <LineageTree cloneData={cloneData} />}
-      {mutations.length > 0 && <MutationTimeline mutations={mutations} historyData={historyData} />}
+      {view3D ? (
+        <div className="view-3d">
+          <Tumor3D historyData={historyData} currentGeneration={historyData.length - 1} />
+          <div className="controls-info">
+            <p>🖱️ Drag to rotate | 🔄 Scroll to zoom</p>
+            <p>Green cells: Normal | Red cells: Tumor</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="visualizations">
+            <div className="chart-section">
+              <h3>Cell Population Over Time</h3>
+              <svg ref={chartRef} width={700} height={300} style={{
+                background: '#1a1b1e',
+                borderRadius: '8px',
+                border: '1px solid rgba(255, 255, 255, 0.1)'
+              }} />
+            </div>
+
+            <div className="pie-section">
+              <h3>Current Cell Composition</h3>
+              <svg ref={pieRef} width={300} height={300} style={{
+                background: '#1a1b1e',
+                borderRadius: '8px',
+                border: '1px solid rgba(255, 255, 255, 0.1)'
+              }} />
+            </div>
+          </div>
+
+          {cloneData.length > 0 && <LineageTree cloneData={cloneData} />}
+          {mutations.length > 0 && <MutationTimeline mutations={mutations} historyData={historyData} />}
+        </>
+      )}
     </div>
   );
 };

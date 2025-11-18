@@ -359,3 +359,20 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+.view-3d {
+  margin-top: 2rem;
+}
+
+.controls-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #6366f1;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.controls-info p {
+  margin: 0.5rem 0;
+}
