@@ -1,4 +1,41 @@
-import tumorGrowthData from '/workspaces/dnavisualizer/dnavisualizer/src/components/tumor_growth.json';
+export const extractMutationsFromSequence = (sequence, historyData) => {
+  if (!sequence || !historyData || historyData.length === 0) {
+    return [];
+  }
+
+  const cancerGenes = {
+    TP53: { sequence: 'GGCCAGACTGAGCCAGGAGAAC', description: 'Tumor suppressor' },
+    KRAS: { sequence: 'GGTGTGAGCGACTG', description: 'Oncogene' },
+    BRCA1: { sequence: 'GCTCACTGCCTCTG', description: 'DNA repair' },
+    EGFR: { sequence: 'GCGCGTGGTGGTG', description: 'Growth signaling' },
+    PIK3CA: { sequence: 'CATCCAGAGTGAG', description: 'PI3K pathway' },
+    MYC: { sequence: 'CGGACGAGTGAAG', description: 'Oncogene' },
+    PTEN: { sequence: 'CCCAGTCAGAGGC', description: 'Tumor suppressor' }
+  };
+
+  const mutations = [];
+  const seqUpper = sequence.toUpperCase();
+
+  Object.entries(cancerGenes).forEach(([gene, geneData]) => {
+    const index = seqUpper.indexOf(geneData.sequence);
+    if (index !== -1) {
+      const generation = Math.floor((historyData.length * index) / sequence.length);
+      
+      mutations.push({
+        gene,
+        description: geneData.description,
+        start: index,
+        end: index + geneData.sequence.length,
+        generation: Math.min(generation, historyData.length - 1),
+        frequency: Math.random() * 0.5 + 0.3,
+        pathogenic: true,
+        sequenceSnippet: seqUpper.substring(index, index + 20)
+      });
+    }
+  });
+
+  return mutations.sort((a, b) => a.generation - b.generation);
+};
 
 export const loadTumorData = async (dataSource = 'local') => {
   try {
@@ -15,6 +52,7 @@ export const loadTumorData = async (dataSource = 'local') => {
     return null;
   }
 };
+
 export const convertSimulationToTumorData = (historyData) => {
   if (!historyData || historyData.length === 0) {
     return null;

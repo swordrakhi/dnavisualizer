@@ -309,8 +309,8 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
         <div className="view-3d">
           <Tumor3D historyData={historyData} currentGeneration={historyData.length - 1} />
           <div className="controls-info">
-            <p>🖱️ Drag to rotate | 🔄 Scroll to zoom</p>
-            <p>Green cells: Normal | Red cells: Tumor</p>
+            <p>Drag to rotate & Scroll to zoom</p>
+            <p>Green cells: Normal & Red cells: Tumor</p>
           </div>
         </div>
       ) : (

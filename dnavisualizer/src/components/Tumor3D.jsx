@@ -82,6 +82,8 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
 
 
     const generateCells = (data) => {
+      console.log('Generating cells for data:', data);
+      console.log(cellsRef.current);
       cellsRef.current.forEach(cell => {
         if (cell.mesh.parent) {
           cell.mesh.parent.remove(cell.mesh);
@@ -149,7 +151,6 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
 
       distributeInSphere(tumorCells, normalizedRadius, 0xef4444, tumorGroupRef.current, true);
       distributeInSphere(normalCells, normalizedRadius, 0x10b981, normalGroupRef.current, false);
-      generateCells(normalCells, normalizedRadius, 0x10b981, normalGroupRef.current, false);
     };
 
 
