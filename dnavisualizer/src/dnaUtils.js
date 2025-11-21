@@ -28,7 +28,7 @@ export const findDnaPatterns = async (sequence, mutationRate, carcinogenLevel) =
             Analyze this DNA sequence and identify biological features with the sequence provided having a mutation rate of ${mutationRate} and a carcinogen level of ${carcinogenLevel} : ${sequence}`,
     });
     const result = await response.text;
-    console.log('Raw AI Response:', result);
+    //console.log('Raw AI Response:', result);
     return formatAnnotations(result);
   } catch (error) {
     console.error('Error analyzing DNA sequence:', error);
@@ -41,14 +41,14 @@ export const findDnaPatterns = async (sequence, mutationRate, carcinogenLevel) =
 
 const formatAnnotations = (gptResponse) => {
   const cleanResponse = gptResponse.replace(/```json/g, '').replace(/```/g, '').trim();
-  console.log('Cleaned Response:', cleanResponse);
+  //console.log('Cleaned Response:', cleanResponse);
   try {
     const features = JSON.parse(cleanResponse);
     if (!Array.isArray(features)) {
       throw new Error('Invalid response format: expected array');
     }
     else{
-      console.log('All good');
+      //console.log('All good');
     }
     return features.map(feature => ({
       name: feature.name || 'Unknown feature',

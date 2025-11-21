@@ -87,24 +87,25 @@ function App() {
         </div>
 
         {received && (
-          <div>
-            <MutationSimulator 
-              sequence={sequence}
-              mutationRate={mutationRate}
-              carcinogenLevel={carcinogenLevel}
-              onSimulationData={handleSimulationData}
-              onMutationEvent={(pos) => setMutationEvents([pos])}
-              historyData={historyData}
-              setHistoryData={setHistoryData}
-              onReset={handleReset}
-            />
-            <TumorVisualizer 
-              simulationData={simulationData}
-              historyData={historyData}
-              onResetRequest={resetTrigger}
-            />
-          </div>
-        )}
+  <div>
+    <MutationSimulator 
+      sequence={sequence}
+      mutationRate={mutationRate}
+      carcinogenLevel={carcinogenLevel}
+      onSimulationData={handleSimulationData}
+      onMutationEvent={(pos) => setMutationEvents([pos])}
+      historyData={historyData}
+      setHistoryData={setHistoryData}
+      onReset={handleReset}
+    />
+    <TumorVisualizer 
+      simulationData={simulationData}
+      historyData={historyData}
+      onResetRequest={resetTrigger}
+      sequence={sequence}
+    />
+  </div>
+)}
       </main>
     </div>
   );

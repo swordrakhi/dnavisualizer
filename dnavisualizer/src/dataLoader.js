@@ -1,3 +1,4 @@
+import tumorGrowthData from '/workspaces/dnavisualizer/dnavisualizer/src/components/tumor_growth.json';
 export const extractMutationsFromSequence = (sequence, historyData) => {
   if (!sequence || !historyData || historyData.length === 0) {
     return [];
@@ -37,7 +38,7 @@ export const extractMutationsFromSequence = (sequence, historyData) => {
   return mutations.sort((a, b) => a.generation - b.generation);
 };
 
-export const loadTumorData = async (dataSource = 'local') => {
+export const loadTumorData = async (dataSource = 'tcga') => {
   try {
     if (dataSource === 'local') {
       return tumorGrowthData;

@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import LineageTree from './LineageTree';
 import MutationTimeline from './MutationTimeline';
-import { loadTumorData, convertSimulationToTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataLoader.js';
+import { loadTumorData, convertSimulationToTumorData, extractMutationsFromSequence } from '/workspaces/dnavisualizer/dnavisualizer/src/dataLoader.js';
 import { processTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataProcesser.js';
 import Tumor3D from './Tumor3D';
 import '../TumorVisualizer.css';
 
-const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest }) => {
+const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest, sequence }) => {
   const pieRef = useRef(null);
   const chartRef = useRef(null);
   const [tumorData, setTumorData] = useState(null);
@@ -21,7 +21,7 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
-      const data = await loadTumorData('local');
+      const data = await loadTumorData('tcga');
       if (data) {
         const processed = processTumorData(data);
         setTumorData(data);
@@ -267,7 +267,12 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
       .text('Tumor Cells');
 
   }, [historyData]);
-
+  useEffect(() => {
+    if (sequence && historyData.length > 0) {
+      const extractedMutations = extractMutationsFromSequence(sequence, historyData);
+      setMutations(extractedMutations);
+    }
+  }, [sequence, historyData]);
   if (loading) {
     return <div style={{ color: '#e2e8f0', padding: '2rem' }}>Loading tumor data...</div>;
   }
@@ -335,8 +340,8 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
             </div>
           </div>
 
-          {cloneData.length > 0 && <LineageTree cloneData={cloneData} />}
-          {mutations.length > 0 && <MutationTimeline mutations={mutations} historyData={historyData} />}
+            <LineageTree cloneData={cloneData} historyData={historyData} />
+           <MutationTimeline mutations={mutations} historyData={historyData} sequence={sequence} />
         </>
       )}
     </div>
