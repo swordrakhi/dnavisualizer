@@ -1,9 +1,30 @@
+
+export const processTumorData = (tumorData) => {
+  if (!tumorData) {
+    return { historyData: [], cloneData: [] };
+  }
+
+  const historyData = generateTimelineFromSamples(
+    Array(tumorData.sampleCount || 5).fill(null).map((_, i) => ({
+      sampleId: `sample_${i}`,
+      sampleType: i === 0 ? 'primary' : 'metastasis',
+      patientId: tumorData.patient_id,
+      studyId: 'TCGA'
+    }))
+  );
+  const cloneData = historyData.map((gen, idx) => ({
+    generation: gen.generation,
+    clones: generateClones(idx)
+  }));
+
+  return { historyData, cloneData };
+};
+
 export const processTCGASamples = (tcgaSamples) => {
   if (!tcgaSamples || tcgaSamples.length === 0) {
     return null;
   }
 
- 
   const patientMap = new Map();
   
   tcgaSamples.forEach(sample => {
@@ -57,21 +78,13 @@ export const generateClones = (generation) => {
   }));
 };
 
-
 export const generateCloneColor = (index) => {
   const colors = [
-    '#ef4444',
-    '#f97316', 
-    '#eab308', 
-    '#22c55e', 
-    '#06b6d4', 
-    '#3b82f6',
-    '#8b5cf6', 
-    '#ec4899'
+    '#ef4444', '#f97316', '#eab308', '#22c55e',
+    '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'
   ];
   return colors[index % colors.length];
 };
-
 
 export const mergeTCGAWithSimulation = (tcgaData, simulationHistory) => {
   if (!tcgaData || !simulationHistory) {

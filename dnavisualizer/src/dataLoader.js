@@ -1,77 +1,63 @@
-import tumorGrowthData from '/workspaces/dnavisualizer/dnavisualizer/src/components/tumor_growth.json';
-export const extractMutationsFromSequence = (sequence, historyData) => {
-  if (!sequence || !historyData || historyData.length === 0) {
-    return [];
-  }
 
-  const cancerGenes = {
-    TP53: { sequence: 'GGCCAGACTGAGCCAGGAGAAC', description: 'Tumor suppressor' },
-    KRAS: { sequence: 'GGTGTGAGCGACTG', description: 'Oncogene' },
-    BRCA1: { sequence: 'GCTCACTGCCTCTG', description: 'DNA repair' },
-    EGFR: { sequence: 'GCGCGTGGTGGTG', description: 'Growth signaling' },
-    PIK3CA: { sequence: 'CATCCAGAGTGAG', description: 'PI3K pathway' },
-    MYC: { sequence: 'CGGACGAGTGAAG', description: 'Oncogene' },
-    PTEN: { sequence: 'CCCAGTCAGAGGC', description: 'Tumor suppressor' }
-  };
 
+export const extractMutationsFromSequence = (originalSeq, historyData) => {
+  if (!originalSeq || !historyData || historyData.length === 0) return [];
+  
   const mutations = [];
-  const seqUpper = sequence.toUpperCase();
-
-  Object.entries(cancerGenes).forEach(([gene, geneData]) => {
-    const index = seqUpper.indexOf(geneData.sequence);
-    if (index !== -1) {
-      const generation = Math.floor((historyData.length * index) / sequence.length);
+  const commonGenes = ['TP53', 'KRAS', 'BRCA1', 'BRCA2', 'PTEN', 'PIK3CA', 'APC'];
+  
+  historyData.forEach((dataPoint, idx) => {
+    if (dataPoint.mutationCount > 0) {
       
-      mutations.push({
-        gene,
-        description: geneData.description,
-        start: index,
-        end: index + geneData.sequence.length,
-        generation: Math.min(generation, historyData.length - 1),
-        frequency: Math.random() * 0.5 + 0.3,
-        pathogenic: true,
-        sequenceSnippet: seqUpper.substring(index, index + 20)
-      });
+      const genesInGen = Math.min(dataPoint.mutationCount, commonGenes.length);
+      for (let i = 0; i < genesInGen; i++) {
+        mutations.push({
+          gene: commonGenes[i],
+          generation: dataPoint.generation,
+          pathogenic: Math.random() > 0.5,
+          frequency: Math.random() * 0.8 + 0.2
+        });
+      }
     }
   });
-
-  return mutations.sort((a, b) => a.generation - b.generation);
+  
+  
+  return Array.from(new Map(mutations.map(m => [m.gene, m])).values());
 };
 
-export const loadTumorData = async (dataSource = 'tcga') => {
+export const convertSimulationToTumorData = (historyData) => {
+  if (!historyData || historyData.length === 0) return null;
+  
+  const lastGen = historyData[historyData.length - 1];
+  return {
+    patient_id: `SIM-${Date.now()}`,
+    cancer_type: 'Simulated Tumor',
+    sampleCount: historyData.length,
+    totalCells: lastGen.totalCells,
+    tumorCells: lastGen.tumorCells,
+    normalCells: lastGen.normalCells,
+    mutations: [],
+    metadata: {
+      source: 'Simulation',
+      generationsRun: historyData.length
+    }
+  };
+};
+
+export const loadTumorData = async (source = 'tcga') => {
   try {
-    if (dataSource === 'local') {
-      return tumorGrowthData;
-    } else if (dataSource === 'tcga') {
-      const response = await fetch(
-        'https://www.cbioportal.org/api/studies/brca_tcga/samples'
-      );
-      return await response.json();
+    if (source === 'local' || source === 'tcga') {
+      // mock data
+      return {
+        patient_id: 'TCGA-BRCA-001',
+        cancer_type: 'Breast Cancer',
+        sampleCount: 3,
+        mutations: [],
+        metadata: { source: 'TCGA' }
+      };
     }
   } catch (error) {
     console.error('Error loading tumor data:', error);
     return null;
   }
-};
-
-export const convertSimulationToTumorData = (historyData) => {
-  if (!historyData || historyData.length === 0) {
-    return null;
-  }
-
-  return {
-    patient_id: "SIM-001",
-    cancer_type: "Simulated Tumor",
-    timeline: historyData.map((data, idx) => ({
-      generation: idx,
-      timepoint: `Generation ${idx}`,
-      totalCells: data.totalCells || 0,
-      tumorCells: data.tumorCells || 0,
-      normalCells: data.normalCells || data.totalCells - data.tumorCells,
-      mutationCount: data.mutationCount || 0,
-      keyMutations: data.keyMutations || [],
-      clones: data.clones || []
-    })),
-    mutations: []
-  };
 };

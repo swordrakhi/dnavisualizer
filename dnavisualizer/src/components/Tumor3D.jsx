@@ -9,11 +9,12 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
   const cellsRef = useRef([]);
   const tumorGroupRef = useRef(new THREE.Group());
   const normalGroupRef = useRef(new THREE.Group());
+  const animationIdRef = useRef(null);
 
   useEffect(() => {
     if (!containerRef.current || !historyData || historyData.length === 0) return;
 
-    
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0f172a);
     sceneRef.current = scene;
@@ -30,8 +31,6 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
     renderer.setPixelRatio(window.devicePixelRatio);
     rendererRef.current = renderer;
     containerRef.current.appendChild(renderer.domElement);
-
-    
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambientLight);
 
@@ -43,7 +42,6 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
     pointLight2.position.set(-100, -100, 100);
     scene.add(pointLight2);
 
-    
     scene.add(tumorGroupRef.current);
     scene.add(normalGroupRef.current);
 
@@ -73,43 +71,42 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
       isDragging = false;
     });
 
-
     renderer.domElement.addEventListener('wheel', (e) => {
       e.preventDefault();
       camera.position.z += e.deltaY * 0.1;
       camera.position.z = Math.max(50, Math.min(500, camera.position.z));
     });
 
-
+    
     const generateCells = (data) => {
-      console.log('Generating cells for data:', data);
-      console.log(cellsRef.current);
+
       cellsRef.current.forEach(cell => {
         if (cell.mesh.parent) {
           cell.mesh.parent.remove(cell.mesh);
         }
       });
       cellsRef.current = [];
+      tumorGroupRef.current.clear();
+      normalGroupRef.current.clear();
 
       const tumorCells = data.tumorCells || 0;
       const normalCells = data.normalCells || 0;
       const totalCells = tumorCells + normalCells;
 
+      if (totalCells === 0) return;
 
       const distributeInSphere = (count, radius, color, group, isTumor) => {
         const phi = Math.PI * (3 - Math.sqrt(5));
 
         for (let i = 0; i < count; i++) {
- 
-          const y = 1 - (i / (count - 1)) * 2;
-          const radiusAtY = Math.sqrt(1 - y * y);
+          const y = 1 - (i / Math.max(1, count - 1)) * 2;
+          const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
           const theta = phi * i;
-          
+
           const x = Math.cos(theta) * radiusAtY * radius;
           const z = Math.sin(theta) * radiusAtY * radius;
           const cellY = y * radius;
 
-    
           const cellSize = isTumor ? 3 + Math.random() * 2 : 2 + Math.random() * 1.5;
 
           const geometry = new THREE.IcosahedronGeometry(cellSize, 3);
@@ -122,7 +119,6 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
 
           const mesh = new THREE.Mesh(geometry, material);
           mesh.position.set(x, cellY, z);
-
           mesh.rotation.set(
             Math.random() * Math.PI,
             Math.random() * Math.PI,
@@ -144,7 +140,7 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
         }
       };
 
-    const cellVolume = Math.pow(10, 3);
+      const cellVolume = Math.pow(10, 3);
       const totalVolume = totalCells * cellVolume;
       const tumorRadius = Math.cbrt((3 * totalVolume) / (4 * Math.PI));
       const normalizedRadius = Math.max(30, Math.min(120, tumorRadius / 2));
@@ -153,15 +149,14 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
       distributeInSphere(normalCells, normalizedRadius, 0x10b981, normalGroupRef.current, false);
     };
 
-
+  
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationIdRef.current = requestAnimationFrame(animate);
 
       tumorGroupRef.current.rotation.y += 0.001;
       normalGroupRef.current.rotation.y += 0.001;
 
-
-      cellsRef.current.forEach((cell, idx) => {
+      cellsRef.current.forEach((cell) => {
         cell.mesh.position.x += cell.velocity.x * 0.02;
         cell.mesh.position.y += cell.velocity.y * 0.02;
         cell.mesh.position.z += cell.velocity.z * 0.02;
@@ -195,13 +190,24 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
 
     window.addEventListener('resize', handleResize);
 
+
     return () => {
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('mousedown', null);
+      renderer.domElement.removeEventListener('mousemove', null);
+      renderer.domElement.removeEventListener('mouseup', null);
       renderer.domElement.removeEventListener('wheel', null);
+      
+      if (animationIdRef.current) {
+        cancelAnimationFrame(animationIdRef.current);
+      }
+      
       if (containerRef.current && renderer.domElement.parentElement === containerRef.current) {
         containerRef.current.removeChild(renderer.domElement);
       }
+      
       renderer.dispose();
+      cellsRef.current = [];
     };
   }, [historyData]);
 
