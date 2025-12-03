@@ -1,3 +1,4 @@
+import { getGeneDatabase } from '/workspaces/dnavisualizer/dnavisualizer/src/dataLoader.js';
 
 export const processTumorData = (tumorData) => {
   if (!tumorData) {
@@ -26,7 +27,7 @@ export const processTCGASamples = (tcgaSamples) => {
   }
 
   const patientMap = new Map();
-  
+
   tcgaSamples.forEach(sample => {
     const patientId = sample.patientId;
     if (!patientMap.has(patientId)) {
@@ -54,34 +55,64 @@ export const processTCGASamples = (tcgaSamples) => {
 };
 
 export const generateTimelineFromSamples = (samples) => {
-  return samples.map((sample, index) => ({
-    generation: index,
-    timepoint: `Sample ${index + 1}: ${sample.sampleId}`,
-    sampleType: sample.sampleType,
-    totalCells: Math.floor(Math.random() * 10000) + 5000,
-    tumorCells: Math.floor(Math.random() * 8000) + 2000,
-    normalCells: Math.floor(Math.random() * 6000) + 1000,
-    mutationCount: Math.floor(Math.random() * 150) + 20,
-    keyMutations: [],
-    clones: generateClones(index)
-  }));
+  return samples.map((sample, index) => {
+    const baseMultiplier = 1.25;
+    const generationFactor = Math.pow(baseMultiplier, index);
+
+    return {
+      generation: index,
+      timepoint: `Sample ${index + 1}: ${sample.sampleId}`,
+      sampleType: sample.sampleType,
+      totalCells: Math.floor(100 * generationFactor * (Math.random() * 0.3 + 0.85)),
+      tumorCells: Math.floor(20 * generationFactor * (Math.random() * 0.4 + 0.8)),
+      normalCells: Math.floor(80 * generationFactor * (Math.random() * 0.2 + 0.9)),
+      mutationCount: Math.floor(2 + index * 3 + Math.random() * 5),
+      keyMutations: getKeyMutations(index),
+      clones: generateClones(index)
+    };
+  });
+};
+
+const getKeyMutations = (generation) => {
+  const geneDB = getGeneDatabase();
+  const geneKeys = Object.keys(geneDB);
+  const mutationsPerGen = Math.floor(generation / 2) + 1;
+  
+  return geneKeys.slice(0, Math.min(mutationsPerGen, geneKeys.length));
 };
 
 export const generateClones = (generation) => {
-  const cloneCount = Math.floor(Math.random() * 3) + 1;
-  return Array.from({ length: cloneCount }, (_, i) => ({
-    id: `clone-gen${generation}-${i}`,
-    size: Math.floor(Math.random() * 5000) + 1000,
-    mutations: Math.floor(Math.random() * 20) + 1,
-    color: generateCloneColor(i),
-    generation
-  }));
+  const geneDB = getGeneDatabase();
+  const geneKeys = Object.keys(geneDB);
+  
+  const cloneCount = Math.min(generation + 1, 4);
+  
+  return Array.from({ length: cloneCount }, (_, i) => {
+    const gene = geneKeys[i % geneKeys.length];
+    const geneData = geneDB[gene];
+    
+    return {
+      id: `clone-gen${generation}-${i}`,
+      size: Math.floor((i + 1) * 500 * (1 + generation * 0.3)),
+      mutations: (i + 1) * (generation + 1),
+      color: generateCloneColor(i),
+      generation,
+      dominantGene: gene,
+      fitnessAdvantage: (geneData.fitnessAdvantage * (1 + generation * 0.1)).toFixed(2)
+    };
+  });
 };
 
 export const generateCloneColor = (index) => {
   const colors = [
-    '#ef4444', '#f97316', '#eab308', '#22c55e',
-    '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'
+    '#ef4444', 
+    '#f97316', 
+    '#eab308', 
+    '#22c55e', 
+    '#06b6d4',
+    '#3b82f6', 
+    '#8b5cf6',
+    '#ec4899'  
   ];
   return colors[index % colors.length];
 };
