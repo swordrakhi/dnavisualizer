@@ -19,7 +19,6 @@ const LineageTree = ({ cloneData, historyData }) => {
     const g = svg.append('g')
       .attr('transform', `translate(${margin.left}, ${margin.top})`);
 
-    // Build hierarchical clone data with biological realism
     const cloneHierarchy = {
       name: "Founding Clone",
       id: "root",
@@ -34,7 +33,7 @@ const LineageTree = ({ cloneData, historyData }) => {
         isGeneration: true,
         children: (timepoint.clones && timepoint.clones.length > 0) 
           ? timepoint.clones.map((clone, idx) => {
-              // Calculate fitness advantage based on mutation count and clonal dominance
+           
               const fitnessAdvantage = 1.0 + (clone.mutations || 0) * 0.15;
               const dominance = clone.size / (historyData[timepoint.generation]?.tumorCells || 1000);
               
@@ -60,7 +59,6 @@ const LineageTree = ({ cloneData, historyData }) => {
     
     treeLayout(root);
 
-    // Draw links with biological accuracy (thicker for dominant clones)
     g.selectAll('path.link')
       .data(root.links())
       .enter()
@@ -70,13 +68,13 @@ const LineageTree = ({ cloneData, historyData }) => {
         .x(d => d.y)
         .y(d => d.x))
       .attr('stroke', d => {
-        // Color links based on target clone's fitness
+     
         if (d.target.data.fitnessAdvantage > 1.3) return '#dc2626';
         if (d.target.data.fitnessAdvantage > 1.15) return '#f97316';
         return '#475569';
       })
       .attr('stroke-width', d => {
-        // Thicker lines for more dominant clones
+        
         return Math.max(1.5, parseFloat(d.target.data.dominance || 1) / 10);
       })
       .attr('fill', 'none')
@@ -85,7 +83,6 @@ const LineageTree = ({ cloneData, historyData }) => {
       .duration(800)
       .attr('opacity', 0.6);
 
-    // Draw nodes
     const nodes = g.selectAll('circle.node')
       .data(root.descendants())
       .enter()
@@ -142,14 +139,12 @@ const LineageTree = ({ cloneData, historyData }) => {
         }
       });
 
-    // Animate nodes
     nodes.select('circle.node')
       .transition()
       .delay((d, i) => i * 40)
       .duration(600)
       .attr('opacity', 1);
 
-    // Add labels
     const labels = nodes.append('text')
       .attr('class', 'label')
       .attr('x', d => d.y)
@@ -168,7 +163,6 @@ const LineageTree = ({ cloneData, historyData }) => {
       .duration(600)
       .attr('opacity', 1);
 
-    // Add generation background bands
     const generations = d3.rollup(
       root.descendants().filter(d => d.data.isClone || d.data.isGeneration), 
       v => d3.extent(v, d => d.x), 
@@ -190,7 +184,7 @@ const LineageTree = ({ cloneData, historyData }) => {
           .duration(600)
           .attr('opacity', 1);
 
-        // Add generation label
+
         g.append('text')
           .attr('x', -35)
           .attr('y', extent[0] - 5)
@@ -211,7 +205,7 @@ const LineageTree = ({ cloneData, historyData }) => {
   return (
     <div className="lineage-tree-container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h3>🌳 Tumor Clone Evolution & Phylogeny</h3>
+        <h3>Tumor Clone Evolution & Phylogeny</h3>
         <div style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
           {cloneData.reduce((sum, gen) => sum + (gen.clones?.length || 0), 0)} clones across {cloneData.length} generations
         </div>
