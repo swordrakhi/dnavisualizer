@@ -20,7 +20,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
     const g = svg.append('g')
       .attr('transform', `translate(${margin.left}, ${margin.top})`);
 
-    // Create scale with padding for better visualization
+
     const maxGen = d3.max(mutations, d => d.generation) || 1;
     const xScale = d3.scaleLinear()
       .domain([-0.5, maxGen + 0.5])
@@ -31,7 +31,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .range([0, height - margin.top - margin.bottom])
       .padding(0.6);
 
-    // Timeline baseline
+
     g.append('line')
       .attr('x1', 0)
       .attr('x2', width - margin.left - margin.right)
@@ -41,7 +41,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .attr('stroke-width', 2)
       .attr('stroke-dasharray', '4,4');
 
-    // Add generation markers
+
     for (let i = 0; i <= maxGen; i++) {
       g.append('line')
         .attr('x1', xScale(i))
@@ -52,7 +52,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
         .attr('stroke-width', 1);
     }
 
-    // Mutation circles with enhanced interactivity
+  
     const circles = g.selectAll('circle.mutation')
       .data(mutations, d => d.gene)
       .enter()
@@ -65,7 +65,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .attr('cy', d => yScale(d.gene) + yScale.bandwidth() / 2)
       .attr('r', 0)
       .attr('fill', d => {
-        // Color based on mutation type and pathogenicity
+
         if (d.pathogenic) {
           return d.frequency > 0.5 ? '#dc2626' : '#ef4444';
         }
@@ -85,7 +85,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
           .attr('r', 14)
           .attr('stroke-width', 3);
 
-        // Highlight mutation label
+    
         g.select(`.label-${d.gene.replace(/\s+/g, '-')}`)
           .transition()
           .duration(200)
@@ -118,14 +118,14 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
         }
       });
 
-    // Animate circles appearing
+  
     g.selectAll('circle.mutation')
       .transition()
       .delay((d, i) => i * 100)
       .duration(600)
       .attr('r', 8);
 
-    // Gene labels with biological context
+  
     const labels = circles.append('text')
       .attr('class', d => `label-${d.gene.replace(/\s+/g, '-')}`)
       .attr('x', d => xScale(d.generation))
@@ -144,7 +144,6 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .duration(400)
       .attr('opacity', 1);
 
-    // Frequency bars showing mutation prevalence
     circles.append('rect')
       .attr('class', 'frequency')
       .attr('x', d => xScale(d.generation) - 8)
@@ -159,7 +158,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .duration(600)
       .attr('height', d => (d.frequency || 0.5) * 40);
 
-    // Pathogenicity indicators
+    
     circles.append('text')
       .attr('x', d => xScale(d.generation))
       .attr('y', d => yScale(d.gene) + yScale.bandwidth() / 2 + 60)
@@ -167,13 +166,13 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .attr('font-size', '10px')
       .attr('fill', '#94a3b8')
       .attr('opacity', 0)
-      .text(d => d.pathogenic ? '⚠️ Pathogenic' : '✓ Benign')
+      .text(d => d.pathogenic ? 'Pathogenic' : 'Benign')
       .transition()
       .delay((d, i) => i * 100 + 400)
       .duration(400)
       .attr('opacity', 1);
 
-    // X Axis
+  
     g.append('g')
       .attr('transform', `translate(0, ${height - margin.top - margin.bottom})`)
       .call(d3.axisBottom(xScale).ticks(Math.min(6, maxGen + 1)).tickFormat(d => `Gen ${Math.round(d)}`))
@@ -192,7 +191,6 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
       .style('font-weight', 'bold')
       .text('Tumor Generation');
 
-    // Y Axis
     g.append('g')
       .call(d3.axisLeft(yScale))
       .selectAll('text')
@@ -246,7 +244,7 @@ const MutationTimeline = ({ mutations, historyData, sequence }) => {
                 <strong>Description:</strong> {mutationDetails.description}
               </p>
               <p style={{ margin: '0.5rem 0', fontSize: '0.9rem' }}>
-                <strong>Pathogenic:</strong> {mutationDetails.pathogenic ? '⚠️ Yes' : '✓ No'}
+                <strong>Pathogenic:</strong> {mutationDetails.pathogenic ? 'Yes' : 'No'}
               </p>
             </div>
             <div>

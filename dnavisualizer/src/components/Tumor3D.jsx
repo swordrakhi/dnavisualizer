@@ -92,7 +92,7 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
       const totalCells = tumorCells + normalCells;
 
       const distributeInSphere = (count, radius, color, group, isTumor) => {
-        const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle
+        const phi = Math.PI * (3 - Math.sqrt(5));
 
         for (let i = 0; i < count; i++) {
           const y = 1 - (i / Math.max(1, count - 1)) * 2;
@@ -137,7 +137,7 @@ const Tumor3D = ({ historyData, currentGeneration }) => {
         }
       };
 
-      const cellVolume = Math.pow(10, 3); // 1000 cubic micrometers per cell
+      const cellVolume = Math.pow(10, 3);
       const totalVolume = totalCells * cellVolume;
       const tumorRadius = Math.cbrt((3 * totalVolume) / (4 * Math.PI));
       const normalizedRadius = Math.max(30, Math.min(120, tumorRadius / 2));
