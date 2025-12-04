@@ -15,6 +15,7 @@ import './index.css';
 import BackgroundParticles from './components/BackgroundParticles.jsx';
 import { useRef } from 'react';
 import TumorVisualizer from './components/TumorVisualizer.jsx'
+import SimulationReplay from './components/SimulationReplay.jsx';
 
 function App() {
   const [sequence, setSequence] = useState('');
@@ -106,6 +107,7 @@ function App() {
     />
   </div>
 )}
+<SimulationReplay historyData={historyData} sequence={sequence} />
       </main>
     </div>
   );
