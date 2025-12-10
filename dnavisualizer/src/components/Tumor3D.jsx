@@ -356,16 +356,19 @@ const Tumor3D = ({ historyData, currentGeneration, mutations }) => {
       </div>
 
       <div
-        ref={containerRef}
-        style={{
-          width: '100%',
-          height: '600px',
-          borderRadius: '8px',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          background: '#0f172a',
-          overflow: 'hidden',
-          position: 'relative'
-        }}
+          ref={containerRef}
+  style={{
+    width: '100%',
+    height: '600px',
+    borderRadius: '8px',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    background: '#0f172a',
+    overflow: 'hidden',
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }}
       />
 
       <div className="tumor-3d-info">

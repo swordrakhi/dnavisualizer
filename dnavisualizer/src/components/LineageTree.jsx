@@ -210,13 +210,13 @@ const LineageTree = ({ cloneData, historyData }) => {
         </div>
       </div>
 
-      <svg ref={treeRef} width={950} height={700} style={{
-        background: '#1a1b1e',
-        borderRadius: '8px',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        display: 'block',
-        margin: '1rem auto 0'
-      }} />
+      <svg ref={treeRef} width={950} height={750} style={{
+  background: '#1a1b1e',
+  borderRadius: '8px',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
+  display: 'block',
+  margin: '1rem auto 0'
+}} />
 
       {cloneDetails && (
         <div className="clone-details-panel">
