@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 
-
 const SimulationReplay = ({ historyData, sequence }) => {
   const [isReplaying, setIsReplaying] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -47,6 +46,7 @@ const SimulationReplay = ({ historyData, sequence }) => {
     const yScale = d3.scaleLinear()
       .domain([0, d3.max(historyData, d => d.totalCells) || 1000])
       .range([height - margin.top - margin.bottom, 0]);
+
     g.append('g')
       .attr('transform', `translate(0, ${height - margin.top - margin.bottom})`)
       .call(d3.axisBottom(xScale))
@@ -159,7 +159,87 @@ const SimulationReplay = ({ historyData, sequence }) => {
     setIsReplaying(false);
   };
 
- 
+  return (
+    <div className="simulation-replay-container">
+      <h3>Simulation Replay</h3>
+
+      <div className="replay-controls">
+        <button
+          onClick={() => setIsReplaying(!isReplaying)}
+          className="replay-btn play-btn"
+        >
+          {isReplaying ? 'Pause' : 'Play'}
+        </button>
+        <button
+          onClick={handleReset}
+          className="replay-btn reset-btn"
+        >
+          ⏮ Reset
+        </button>
+
+        <div className="speed-control">
+          <label>Speed: {replaySpeed}%</label>
+          <input
+            type="range"
+            min="1"
+            max="100"
+            value={replaySpeed}
+            onChange={(e) => setReplaySpeed(parseInt(e.target.value))}
+            className="speed-slider"
+          />
+        </div>
+      </div>
+
+      <div className="replay-progress">
+        <input
+          type="range"
+          min="0"
+          max={totalSteps - 1}
+          value={currentStep}
+          onChange={handleSliderChange}
+          className="progress-slider"
+        />
+        <span className="step-counter">Generation {currentStep} / {totalSteps - 1}</span>
+      </div>
+
+      <svg ref={svgRef} width={900} height={400} style={{
+        background: '#1a1b1e',
+        borderRadius: '8px',
+        border: '1px solid rgba(255, 255, 255, 0.1)',
+        marginTop: '1rem',
+        display: 'block'
+      }} />
+
+      <div className="replay-info">
+        {historyData[currentStep] && (
+          <>
+            <div className="info-grid">
+              <div className="info-box">
+                <span className="info-label">Total Cells</span>
+                <span className="info-value">{historyData[currentStep].totalCells || 0}</span>
+              </div>
+              <div className="info-box">
+                <span className="info-label">Normal Cells</span>
+                <span className="info-value" style={{ color: '#10b981' }}>
+                  {historyData[currentStep].normalCells || 0}
+                </span>
+              </div>
+              <div className="info-box">
+                <span className="info-label">Tumor Cells</span>
+                <span className="info-value" style={{ color: '#ef4444' }}>
+                  {historyData[currentStep].tumorCells || 0}
+                </span>
+              </div>
+              <div className="info-box">
+                <span className="info-label">Mutations</span>
+                <span className="info-value">{historyData[currentStep].mutationCount || 0}</span>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default SimulationReplay;

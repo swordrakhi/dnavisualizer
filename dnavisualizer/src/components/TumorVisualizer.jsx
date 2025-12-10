@@ -5,6 +5,9 @@ import MutationTimeline from './MutationTimeline';
 import { loadTumorData, convertSimulationToTumorData, extractMutationsFromSequence } from '/workspaces/dnavisualizer/dnavisualizer/src/dataLoader.js';
 import { processTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataProcesser.js';
 import Tumor3D from './Tumor3D';
+import SimulationReplay from './SimulationReplay';
+//import CompareRuns from './CompareRuns';
+//import MutationHeatmap from './MutationHeatmap';
 import '../TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest, sequence }) => {
@@ -346,6 +349,7 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
 
             <LineageTree cloneData={cloneData} historyData={historyData} />
            <MutationTimeline mutations={mutations} historyData={historyData} sequence={sequence} />
+           <SimulationReplay historyData={historyData} sequence={sequence} />
         </>
       )}
     </div>
@@ -353,3 +357,6 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
 };
 
 export default TumorVisualizer;
+
+// <CompareRuns historyData={historyData} />
+//     <MutationHeatmap sequence={sequence} mutations={mutations} historyData={historyData} />

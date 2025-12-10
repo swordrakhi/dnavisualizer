@@ -107,7 +107,6 @@ function App() {
     />
   </div>
 )}
-<SimulationReplay historyData={historyData} sequence={sequence} />
       </main>
     </div>
   );
