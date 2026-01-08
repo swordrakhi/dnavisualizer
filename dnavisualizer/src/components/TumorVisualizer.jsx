@@ -6,7 +6,7 @@ import { loadTumorData, convertSimulationToTumorData, extractMutationsFromSequen
 import { processTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/dataProcesser.js';
 import Tumor3D from './Tumor3D';
 import SimulationReplay from './SimulationReplay';
-//import CompareRuns from './CompareRuns';
+import CompareRuns from './CompareRuns';
 //import MutationHeatmap from './MutationHeatmap';
 import '../TumorVisualizer.css';
 
@@ -350,6 +350,7 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
             <LineageTree cloneData={cloneData} historyData={historyData} />
            <MutationTimeline mutations={mutations} historyData={historyData} sequence={sequence} />
            <SimulationReplay historyData={historyData} sequence={sequence} />
+           <CompareRuns historyData={historyData} />
         </>
       )}
     </div>
