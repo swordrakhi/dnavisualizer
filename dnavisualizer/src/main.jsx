@@ -28,6 +28,7 @@ function App() {
   const [received, setReceived] = useState(false);
   const [resetTrigger, setResetTrigger] = useState(0);
   const backgroundRef = useRef(<BackgroundParticles />);
+  const [runs, setRuns] = useState([]);
 
   const handleSequenceLoaded = useCallback((seq) => {
     setSequence(seq);
@@ -98,12 +99,15 @@ function App() {
       historyData={historyData}
       setHistoryData={setHistoryData}
       onReset={handleReset}
+      setRuns={setRuns}
     />
     <TumorVisualizer 
       simulationData={simulationData}
       historyData={historyData}
       onResetRequest={resetTrigger}
       sequence={sequence}
+      runs={runs}
+      setRuns={setRuns}
     />
   </div>
 )}

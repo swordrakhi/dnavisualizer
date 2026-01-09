@@ -58,7 +58,10 @@
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
 }
-
+.save-btn {
+  background: linear-gradient(135deg, #4463ef 0%, #2629dc 100%);
+  color: white;
+}
 .reset-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);

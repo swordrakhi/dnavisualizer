@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData, onReset}) => {
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData, onReset, setRuns}) => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generation, setGeneration] = useState(0);
@@ -243,6 +243,10 @@ useEffect(() => {
     setIsRunning(true);
     setIsPaused(false);
   };
+  const saveSimulation = () => {
+    cells.length === 0 ? alert('No simulation data to save.') :
+    setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: `Run ${prev.length + 1}` }]);
+  };
 
   const pauseSimulation = () => setIsPaused(!isPaused);
 
@@ -275,6 +279,12 @@ useEffect(() => {
           className="control-btn pause-btn"
         >
           {isPaused ? 'Resume' : 'Pause'}
+        </button>
+        <button 
+          onClick={saveSimulation}
+          className="control-btn save-btn"
+        >
+          Save
         </button>
         <button 
           onClick={resetSimulation}
