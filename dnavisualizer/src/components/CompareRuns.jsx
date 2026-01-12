@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { generateTimelineFromSamples } from '../dataProcesser.js';
 //import '../CompareRuns.css';
 
-const CompareRuns = ({ historyData , runs, setRuns }) => {
+const CompareRuns = ({ historyData, runs, setRuns, mutationRate, carcinogenLevel }) => {
   const [run1, setRun1] = useState(null);
   const [run2, setRun2] = useState(null);
   const chartRef = useRef(null);
@@ -132,9 +133,48 @@ const CompareRuns = ({ historyData , runs, setRuns }) => {
     if (run1?.id === id) setRun1(null);
     if (run2?.id === id) setRun2(null);
   };
-      return (
+
+  const generateRandomRuns = () => {
+    const run1Data = generateTimelineFromSamples({ mutationRate, carcinogenLevel });
+    const run2Data = generateTimelineFromSamples({ mutationRate, carcinogenLevel });
+    const newRun1 = { id: Date.now(), data: run1Data, label: `Random Run 1` };
+    const newRun2 = { id: Date.now() + 1, data: run2Data, label: `Random Run 2` };
+    setRuns(prev => [...prev, newRun1, newRun2]);
+    setRun1(newRun1);
+    setRun2(newRun2);
+  };
+
+  return (
     <div className="compare-runs-container">
       <h3>Compare Simulation Runs</h3>
+
+      <div className="random-run-generator">
+        <button 
+          onClick={generateRandomRuns}
+          style={{
+            padding: '0.6rem 1.2rem',
+            background: '#3b82f6',
+            color: '#e2e8f0',
+            border: 'none',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            fontSize: '0.9rem',
+            fontWeight: '600',
+            transition: 'all 0.2s ease',
+            boxShadow: '0 0 0 rgba(59, 130, 246, 0.3)'
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.background = '#2563eb';
+            e.target.style.boxShadow = '0 0 12px rgba(59, 130, 246, 0.5)';
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.background = '#3b82f6';
+            e.target.style.boxShadow = '0 0 0 rgba(59, 130, 246, 0.3)';
+          }}
+        >
+          Generate Random Runs
+        </button>
+      </div>
 
       <div className="runs-selector">
         <div className="run-selector-group">

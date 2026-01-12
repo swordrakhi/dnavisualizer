@@ -108,6 +108,10 @@ function App() {
       sequence={sequence}
       runs={runs}
       setRuns={setRuns}
+      mutationRate={mutationRate}
+      carcinogenLevel={carcinogenLevel}
+      setMutationRate={setMutationRate}
+      setCarcinogenLevel={setCarcinogenLevel}
     />
   </div>
 )}
