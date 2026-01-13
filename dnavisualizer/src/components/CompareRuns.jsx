@@ -134,15 +134,38 @@ const CompareRuns = ({ historyData, runs, setRuns, mutationRate, carcinogenLevel
     if (run2?.id === id) setRun2(null);
   };
 
-  const generateRandomRuns = () => {
-    const run1Data = generateTimelineFromSamples({ mutationRate, carcinogenLevel });
-    const run2Data = generateTimelineFromSamples({ mutationRate, carcinogenLevel });
-    const newRun1 = { id: Date.now(), data: run1Data, label: `Random Run 1` };
-    const newRun2 = { id: Date.now() + 1, data: run2Data, label: `Random Run 2` };
-    setRuns(prev => [...prev, newRun1, newRun2]);
-    setRun1(newRun1);
-    setRun2(newRun2);
+const generateRandomRuns = () => {
+  const createMockSamples = (mutRate, carcinogenLvl) => {
+    const samples = [];
+    let totalCells = 100;
+    let tumorCells = 0;
+    
+    for (let i = 0; i < 10; i++) {
+      const newMutations = Math.floor(totalCells * (mutRate / 100));
+      tumorCells += newMutations;
+      totalCells += Math.floor(totalCells * 0.5);
+      
+      samples.push({
+        generation: i,
+        totalCells,
+        tumorCells,
+        normalCells: totalCells - tumorCells,
+        mutationCount: newMutations
+      });
+    }
+    return samples;
   };
+
+  const run1Data = createMockSamples(mutationRate, carcinogenLevel);
+  const run2Data = createMockSamples(mutationRate, carcinogenLevel);
+  
+  const newRun1 = { id: Date.now(), data: run1Data, label: `Random Run 1` };
+  const newRun2 = { id: Date.now() + 1, data: run2Data, label: `Random Run 2` };
+  
+  setRuns(prev => [...prev, newRun1, newRun2]);
+  setRun1(newRun1);
+  setRun2(newRun2);
+};
 
   return (
     <div className="compare-runs-container">
