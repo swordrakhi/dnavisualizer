@@ -9,6 +9,12 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   const [mutationCount, setMutationCount] = useState(0);
   const [cells, setCells] = useState([]);
   const [selectedCell, setSelectedCell] = useState(null);
+  const containerRef = useRef(null);
+  const svgRef = useRef(null);
+  const animationRef = useRef(null);
+
+  const MAX_GENERATIONS = 50;
+  const MUTATION_THRESHOLD = 5;
 
   const resetSimulation = () => {
     setIsRunning(false);
@@ -34,13 +40,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     }, 0);
   };
 
-  const svgRef = useRef(null);
-  const animationRef = useRef(null);
-
-  const MAX_GENERATIONS = 50;
-  const MUTATION_THRESHOLD = 5;
-
-
   useEffect(() => {
     if (!sequence) return;
 
@@ -56,7 +55,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     setCells([initialCell]);
   }, [sequence]);
 
-
   useEffect(() => {
     if (cells.length === 0 || !svgRef.current) return;
 
@@ -66,13 +64,25 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
     svg.selectAll('*').remove();
 
+    // Create a main group for zoom/pan
+    const mainGroup = svg.append('g').attr('class', 'main-group');
 
+    // Add zoom behavior
+    const zoom = d3.zoom()
+      .scaleExtent([0.5, 5])
+      .on('zoom', (event) => {
+        mainGroup.attr('transform', event.transform);
+      });
+
+    svg.call(zoom);
+
+    // Add defs for gradients
     const defs = svg.append('defs');
     const gradient = defs.append('radialGradient').attr('id', 'tumor-gradient');
     gradient.append('stop').attr('offset', '0%').attr('stop-color', '#ef4444');
     gradient.append('stop').attr('offset', '100%').attr('stop-color', '#991b1b');
 
-
+    // Draw links
     const links = [];
     cells.forEach(cell => {
       if (cell.parentId !== undefined) {
@@ -83,7 +93,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       }
     });
 
-    svg.append('g')
+    mainGroup.append('g')
       .selectAll('line')
       .data(links)
       .enter()
@@ -96,8 +106,8 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       .attr('stroke-width', 1)
       .attr('stroke-opacity', 0.3);
 
-
-    const cellGroups = svg.append('g')
+    // Draw cells
+    const cellGroups = mainGroup.append('g')
       .selectAll('g')
       .data(cells)
       .enter()
@@ -119,7 +129,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
         setSelectedCell(d);
       });
 
-
     cellGroups.append('text')
       .attr('text-anchor', 'middle')
       .attr('dy', 4)
@@ -129,7 +138,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       .text(d => d.mutations.length);
 
   }, [cells]);
-
 
   const applyMutation = (seq) => {
     const mutationChance = (mutationRate / 100) + (carcinogenLevel / 200);
@@ -202,54 +210,44 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     };
   }, [isRunning, isPaused, generation]);
 
+  useEffect(() => {
+    if (onSimulationData) {
+      const tumorCells = cells.filter(c => c.isTumor).length;
+      const normalCells = cells.filter(c => !c.isTumor).length;
+      const totalCells = cells.length;
 
+      const currentData = {
+        generation,
+        totalCells,
+        tumorCells,
+        normalCells,
+        mutationCount,
+        tumorPercentage: totalCells > 0 ? ((tumorCells / totalCells) * 100).toFixed(1) : 0
+      };
 
+      onSimulationData(currentData);
+      setHistoryData(prev => [...prev, {
+        generation,
+        mutationCount,
+        totalCells,
+        tumorCells,
+        normalCells
+      }]);
+    }
+  }, [cells, generation, mutationCount]);
 
-
-
-
-useEffect(() => {
-  if (onSimulationData) {
-    const tumorCells = cells.filter(c => c.isTumor).length;
-    const normalCells = cells.filter(c => !c.isTumor).length;
-    const totalCells = cells.length;
-
-    const currentData = {
-      generation,
-      totalCells,
-      tumorCells,
-      normalCells,
-      mutationCount,
-      tumorPercentage: totalCells > 0 ? ((tumorCells / totalCells) * 100).toFixed(1) : 0
-    };
-
-    onSimulationData(currentData);
-    setHistoryData(prev => [...prev, {
-      generation,
-      mutationCount,
-      totalCells,
-      tumorCells,
-      normalCells
-    }]);
-  }
-}, [cells, generation, mutationCount]);
-
-
-
-
- 
   const startSimulation = () => {
     if (generation >= MAX_GENERATIONS) resetSimulation();
     setIsRunning(true);
     setIsPaused(false);
   };
+
   const saveSimulation = () => {
     cells.length === 0 ? alert('No simulation data to save.') :
     setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: `Run ${prev.length + 1}` }]);
   };
 
   const pauseSimulation = () => setIsPaused(!isPaused);
-
 
   const highlightDifferences = (original, mutated) => {
     if (!original || !mutated) return null;
@@ -262,105 +260,126 @@ useEffect(() => {
   };
 
   return (
-    <div className="mutation-simulator-container">
-      <h2>Cell Division & Mutation Simulator</h2>
+    <div ref={containerRef}>
+      <div className="mutation-simulator-container">
+        <h2>Cell Division & Mutation Simulator</h2>
 
-      <div className="simulator-controls">
-        <button 
-          onClick={startSimulation} 
-          disabled={isRunning && !isPaused}
-          className="control-btn start-btn"
-        >
-          {generation >= MAX_GENERATIONS ? 'Restart' : 'Start'}
-        </button>
-        <button 
-          onClick={pauseSimulation} 
-          disabled={!isRunning}
-          className="control-btn pause-btn"
-        >
-          {isPaused ? 'Resume' : 'Pause'}
-        </button>
-        <button 
-          onClick={saveSimulation}
-          className="control-btn save-btn"
-        >
-          Save
-        </button>
-        <button 
-          onClick={resetSimulation}
-          className="control-btn reset-btn"
-        >
-          Reset
-        </button>
-      </div>
-
-      <div className="simulator-info">
-        <div className="info-item">
-          <span className="info-label">Generation:</span>
-          <span className="info-value">{generation}/{MAX_GENERATIONS}</span>
-        </div>
-        <div className="info-item">
-          <span className="info-label">Total Cells:</span>
-          <span className="info-value">{cells.length}</span>
-        </div>
-        <div className="info-item">
-          <span className="info-label">Total Mutations:</span>
-          <span className="info-value">{mutationCount}</span>
-        </div>
-        <div className="info-item">
-          <span className="info-label">Tumor Cells:</span>
-          <span className="info-value tumor-count">
-            {cells.filter(c => c.isTumor).length}
-          </span>
-        </div>
-      </div>
-
-      <div className="legend">
-        <div className="legend-item">
-          <div className="legend-circle normal"></div>
-          <span>Normal Cell</span>
-        </div>
-        <div className="legend-item">
-          <div className="legend-circle mutated"></div>
-          <span>Mutated Cell</span>
-        </div>
-        <div className="legend-item">
-          <div className="legend-circle tumor"></div>
-          <span>Tumor Cell (5+ mutations)</span>
-        </div>
-      </div>
-
-      <svg 
-        ref={svgRef} 
-        width="800" 
-        height="600"
-        className="simulation-canvas"
-      />
-
-      {selectedCell && (
-        <div className="cell-details">
-          <h3>Selected Cell Details</h3>
-          <p><strong>Cell ID:</strong> {selectedCell.id}</p>
-          <p><strong>Generation:</strong> {selectedCell.generation}</p>
-          <p><strong>Mutations:</strong> {selectedCell.mutations.length}</p>
-          {selectedCell.mutations.length > 0 && (
-            <p>
-              <strong>Mutation Positions:</strong>{' '}
-              {selectedCell.mutations.map(m => m.pos).join(', ')}
-            </p>
-          )}
-          <p><strong>Sequence:</strong></p>
-          <div style={{ fontFamily: 'monospace', background: 'rgba(0, 0, 0, 0.2)', padding: '8px',overflowX: 'auto' }}>
-            {highlightDifferences(sequence, selectedCell.sequence)}
-          </div>
-          <button
-            onClick={() => setSelectedCell(null)}
-            style={{ marginTop: '10px', background: '#475569', color: 'white', padding: '5px 10px', border: 'none', borderRadius: '4px' }}
+        <div className="simulator-controls">
+          <button 
+            onClick={startSimulation} 
+            disabled={isRunning && !isPaused}
+            className="control-btn start-btn"
           >
-            Close
+            {generation >= MAX_GENERATIONS ? 'Restart' : 'Start'}
+          </button>
+          <button 
+            onClick={pauseSimulation} 
+            disabled={!isRunning}
+            className="control-btn pause-btn"
+          >
+            {isPaused ? 'Resume' : 'Pause'}
+          </button>
+          <button 
+            onClick={saveSimulation}
+            className="control-btn save-btn"
+          >
+            Save
+          </button>
+          <button 
+            onClick={resetSimulation}
+            className="control-btn reset-btn"
+          >
+            Reset
           </button>
         </div>
-      )}
+
+        <div className="simulator-info">
+          <div className="info-item">
+            <span className="info-label">Generation:</span>
+            <span className="info-value">{generation}/{MAX_GENERATIONS}</span>
+          </div>
+          <div className="info-item">
+            <span className="info-label">Total Cells:</span>
+            <span className="info-value">{cells.length}</span>
+          </div>
+          <div className="info-item">
+            <span className="info-label">Total Mutations:</span>
+            <span className="info-value">{mutationCount}</span>
+          </div>
+          <div className="info-item">
+            <span className="info-label">Tumor Cells:</span>
+            <span className="info-value tumor-count">
+              {cells.filter(c => c.isTumor).length}
+            </span>
+          </div>
+        </div>
+
+        <div className="legend">
+          <div className="legend-item">
+            <div className="legend-circle normal"></div>
+            <span>Normal Cell</span>
+          </div>
+          <div className="legend-item">
+            <div className="legend-circle mutated"></div>
+            <span>Mutated Cell</span>
+          </div>
+          <div className="legend-item">
+            <div className="legend-circle tumor"></div>
+            <span>Tumor Cell (5+ mutations)</span>
+          </div>
+        </div>
+
+        <div style={{ position: 'relative', marginBottom: '16px' }}>
+          <svg 
+            ref={svgRef} 
+            width="800" 
+            height="600"
+            className="simulation-canvas"
+            style={{ cursor: 'grab' }}
+          />
+          <div style={{
+            position: 'absolute',
+            top: '8px',
+            right: '8px',
+            background: 'rgba(15, 23, 42, 0.9)',
+            padding: '8px 12px',
+            borderRadius: '6px',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            color: '#cbd5e1',
+            fontSize: '12px',
+            zIndex: 10,
+            pointerEvents: 'none'
+          }}>
+            <p style={{ margin: '0 0 4px 0' }}>Drag to pan</p>
+            <p style={{ margin: '0' }}>Scroll to zoom</p>
+          </div>
+        </div>
+
+        {selectedCell && (
+          <div className="cell-details">
+            <h3>Selected Cell Details</h3>
+            <p><strong>Cell ID:</strong> {selectedCell.id}</p>
+            <p><strong>Generation:</strong> {selectedCell.generation}</p>
+            <p><strong>Mutations:</strong> {selectedCell.mutations.length}</p>
+            {selectedCell.mutations.length > 0 && (
+              <p>
+                <strong>Mutation Positions:</strong>{' '}
+                {selectedCell.mutations.map(m => m.pos).join(', ')}
+              </p>
+            )}
+            <p><strong>Sequence:</strong></p>
+            <div style={{ fontFamily: 'monospace', background: 'rgba(0, 0, 0, 0.2)', padding: '8px',overflowX: 'auto' }}>
+              {highlightDifferences(sequence, selectedCell.sequence)}
+            </div>
+            <button
+              onClick={() => setSelectedCell(null)}
+              style={{ marginTop: '10px', background: '#475569', color: 'white', padding: '5px 10px', border: 'none', borderRadius: '4px' }}
+            >
+              Close
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

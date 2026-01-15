@@ -7,7 +7,7 @@ import { processTumorData } from '/workspaces/dnavisualizer/dnavisualizer/src/da
 import Tumor3D from './Tumor3D';
 import SimulationReplay from './SimulationReplay';
 import CompareRuns from './CompareRuns';
-//import MutationHeatmap from './MutationHeatmap';
+import MutationHeatmap from './MutationHeatmap';
 import '../TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest, sequence, runs, setRuns, mutationRate, carcinogenLevel, setMutationRate, setCarcinogenLevel }) => {
@@ -351,6 +351,7 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
            <MutationTimeline mutations={mutations} historyData={historyData} sequence={sequence} />
            <SimulationReplay historyData={historyData} sequence={sequence} />
            <CompareRuns historyData={historyData} runs={runs} setRuns={setRuns} mutationRate={mutationRate} setMutationRate={setMutationRate} carcinogenLevel={carcinogenLevel} setCarcinogenLevel={setCarcinogenLevel} />
+            <MutationHeatmap sequence={sequence} mutations={mutations} historyData={historyData} />
         </>
       )}
     </div>
