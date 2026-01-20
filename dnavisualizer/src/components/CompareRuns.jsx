@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import { generateTimelineFromSamples } from '../dataProcesser.js';
+import DnaInput from './DnaInput.jsx';
 //import '../CompareRuns.css';
 
 const CompareRuns = ({ historyData, runs, setRuns, mutationRate, carcinogenLevel }) => {

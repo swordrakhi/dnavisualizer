@@ -8,11 +8,13 @@ import Tumor3D from './Tumor3D';
 import SimulationReplay from './SimulationReplay';
 import CompareRuns from './CompareRuns';
 import MutationHeatmap from './MutationHeatmap';
+import DataExport from './DataExport';
 import '../TumorVisualizer.css';
 
 const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onResetRequest, sequence, runs, setRuns, mutationRate, carcinogenLevel, setMutationRate, setCarcinogenLevel }) => {
   const pieRef = useRef(null);
   const chartRef = useRef(null);
+  const heatmapRef = useRef(null);
   const [tumorData, setTumorData] = useState(null);
   const [historyData, setHistoryData] = useState(initialHistoryData || []);
   const [mutations, setMutations] = useState([]);
@@ -346,12 +348,24 @@ const TumorVisualizer = ({ simulationData, historyData: initialHistoryData, onRe
               }} />
             </div>
           </div>
-
             <LineageTree cloneData={cloneData} historyData={historyData} />
            <MutationTimeline mutations={mutations} historyData={historyData} sequence={sequence} />
            <SimulationReplay historyData={historyData} sequence={sequence} />
            <CompareRuns historyData={historyData} runs={runs} setRuns={setRuns} mutationRate={mutationRate} setMutationRate={setMutationRate} carcinogenLevel={carcinogenLevel} setCarcinogenLevel={setCarcinogenLevel} />
             <MutationHeatmap sequence={sequence} mutations={mutations} historyData={historyData} />
+          <DataExport 
+            historyData={historyData}
+            mutations={mutations}
+            sequence={sequence}
+            runs={runs}
+            simulationParams={{
+              mutationRate,
+              carcinogenLevel
+            }}
+            chartRef={chartRef}
+            pieRef={pieRef}
+            heatmapRef={heatmapRef}
+          />
         </>
       )}
     </div>

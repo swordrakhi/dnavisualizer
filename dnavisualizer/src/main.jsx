@@ -21,8 +21,8 @@ function App() {
   const [sequence, setSequence] = useState('');
   const [historyData, setHistoryData] = useState([]);
   const [mutationEvents, setMutationEvents] = useState([]);
-  const [mutationRate, setMutationRate] = useState(10);
-  const [carcinogenLevel, setCarcinogenLevel] = useState(5);
+  const [mutationRate, setMutationRate] = useState(25);
+  const [carcinogenLevel, setCarcinogenLevel] = useState(20);
   const [numCodons, setNumCodons] = useState(331);
   const [simulationData, setSimulationData] = useState(null);
   const [received, setReceived] = useState(false);

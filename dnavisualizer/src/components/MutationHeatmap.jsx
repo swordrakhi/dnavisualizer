@@ -173,7 +173,7 @@ const MutationHeatmap = ({ sequence, mutations, historyData }) => {
     <div className="mutation-heatmap-container">
       <h3>Mutation Heatmap Analysis</h3>
       <p className="heatmap-description">
-        <p>Interactive heatmap showing mutation frequency across all codons. Brighter red indicates higher mutation frequency. Each cell represents a codon position.</p>
+        Interactive heatmap showing mutation frequency across all codons. Brighter red indicates higher mutation frequency. Each cell represents a codon position.
       </p>
 
       <svg ref={heatmapRef} width={1000} height={400} style={{
