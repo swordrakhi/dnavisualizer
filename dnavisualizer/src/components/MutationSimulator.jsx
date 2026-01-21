@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
 
-const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData, onReset, setRuns}) => {
+
+const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData, onReset, setRuns, runCount}) => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [generation, setGeneration] = useState(0);
@@ -64,10 +65,8 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
     svg.selectAll('*').remove();
 
-    // Create a main group for zoom/pan
     const mainGroup = svg.append('g').attr('class', 'main-group');
 
-    // Add zoom behavior
     const zoom = d3.zoom()
       .scaleExtent([0.5, 5])
       .on('zoom', (event) => {
@@ -76,13 +75,11 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
     svg.call(zoom);
 
-    // Add defs for gradients
     const defs = svg.append('defs');
     const gradient = defs.append('radialGradient').attr('id', 'tumor-gradient');
     gradient.append('stop').attr('offset', '0%').attr('stop-color', '#ef4444');
     gradient.append('stop').attr('offset', '100%').attr('stop-color', '#991b1b');
 
-    // Draw links
     const links = [];
     cells.forEach(cell => {
       if (cell.parentId !== undefined) {
@@ -106,7 +103,6 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       .attr('stroke-width', 1)
       .attr('stroke-opacity', 0.3);
 
-    // Draw cells
     const cellGroups = mainGroup.append('g')
       .selectAll('g')
       .data(cells)
@@ -216,6 +212,17 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       const normalCells = cells.filter(c => !c.isTumor).length;
       const totalCells = cells.length;
 
+      const cellMutations = cells
+        .filter(c => c.mutations && c.mutations.length > 0)
+        .flatMap(cell => 
+          cell.mutations.map(mutation => ({
+            position: mutation.pos,
+            type: cell.isTumor ? 'tumor' : 'normal',
+            cellId: cell.id,
+            generation: cell.generation
+          }))
+        );
+
       const currentData = {
         generation,
         totalCells,
@@ -231,7 +238,8 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
         mutationCount,
         totalCells,
         tumorCells,
-        normalCells
+        normalCells,
+        cellMutations
       }]);
     }
   }, [cells, generation, mutationCount]);
@@ -243,8 +251,16 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   };
 
   const saveSimulation = () => {
-    cells.length === 0 ? alert('No simulation data to save.') :
-    setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: `Run ${prev.length + 1}` }]);
+    if (cells.length === 0) {
+      alert('No simulation data to save.');
+      return;
+    }
+  setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: `Run ${prev.length + 1}` }]);
+  };
+
+  const handleSaveRun = (runName) => {
+    setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: runName }]);
+    setIsModalOpen(false);
   };
 
   const pauseSimulation = () => setIsPaused(!isPaused);
@@ -347,7 +363,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
             border: '1px solid rgba(255, 255, 255, 0.2)',
             color: '#cbd5e1',
             fontSize: '12px',
-            zIndex: 10,
+            zIndex: 1,
             pointerEvents: 'none'
           }}>
             <p style={{ margin: '0 0 4px 0' }}>Drag to pan</p>

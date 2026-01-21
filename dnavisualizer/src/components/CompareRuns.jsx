@@ -162,7 +162,6 @@ const generateRandomRuns = () => {
   
   const newRun1 = { id: Date.now(), data: run1Data, label: `Random Run 1` };
   const newRun2 = { id: Date.now() + 1, data: run2Data, label: `Random Run 2` };
-  
   setRuns(prev => [...prev, newRun1, newRun2]);
   setRun1(newRun1);
   setRun2(newRun2);
@@ -249,13 +248,13 @@ const generateRandomRuns = () => {
           <div className="comparison-stats">
             <div className="stat-comparison">
               <div className="stat-item">
-                <span className="stat-label">Run 1 Final Cells</span>
+                <span className="stat-label">{run1.label} Final Cells</span>
                 <span className="stat-value" style={{ color: '#3b82f6' }}>
                   {run1.data[run1.data.length - 1]?.totalCells || 0}
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Run 2 Final Cells</span>
+                <span className="stat-label">{run2.label} Final Cells</span>
                 <span className="stat-value" style={{ color: '#ec4899' }}>
                   {run2.data[run2.data.length - 1]?.totalCells || 0}
                 </span>
@@ -273,13 +272,13 @@ const generateRandomRuns = () => {
 
             <div className="tumor-comparison">
               <div className="tumor-item">
-                <span className="tumor-label">Run 1 Tumor Cells</span>
+                <span className="tumor-label">{run1.label} Tumor Cells</span>
                 <span className="tumor-value" style={{ color: '#ef4444' }}>
                   {run1.data[run1.data.length - 1]?.tumorCells || 0}
                 </span>
               </div>
               <div className="tumor-item">
-                <span className="tumor-label">Run 2 Tumor Cells</span>
+                <span className="tumor-label">{run2.label} Tumor Cells</span>
                 <span className="tumor-value" style={{ color: '#ef4444' }}>
                   {run2.data[run2.data.length - 1]?.tumorCells || 0}
                 </span>

@@ -100,6 +100,7 @@ function App() {
       setHistoryData={setHistoryData}
       onReset={handleReset}
       setRuns={setRuns}
+      runCount={runs.length}
     />
     <TumorVisualizer 
       simulationData={simulationData}
