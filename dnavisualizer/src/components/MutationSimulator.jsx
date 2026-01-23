@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import '/workspaces/dnavisualizer/dnavisualizer/src/MutationSimulator.css';
-
+import SaveRunModal from '/workspaces/dnavisualizer/dnavisualizer/src/components/SaveModal.jsx';
 
 const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulationData, onMutationEvent, historyData, setHistoryData, onReset, setRuns, runCount}) => {
   const [isRunning, setIsRunning] = useState(false);
@@ -10,6 +10,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
   const [mutationCount, setMutationCount] = useState(0);
   const [cells, setCells] = useState([]);
   const [selectedCell, setSelectedCell] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const animationRef = useRef(null);
@@ -80,6 +81,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
     gradient.append('stop').attr('offset', '0%').attr('stop-color', '#ef4444');
     gradient.append('stop').attr('offset', '100%').attr('stop-color', '#991b1b');
 
+    // Draw links
     const links = [];
     cells.forEach(cell => {
       if (cell.parentId !== undefined) {
@@ -255,7 +257,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
       alert('No simulation data to save.');
       return;
     }
-  setRuns(prev => [...prev, { id: Date.now(), data: historyData, label: `Run ${prev.length + 1}` }]);
+    setIsModalOpen(true);
   };
 
   const handleSaveRun = (runName) => {
@@ -277,6 +279,12 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
 
   return (
     <div ref={containerRef}>
+      <SaveRunModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSaveRun}
+        runCount={runCount}
+      />
       <div className="mutation-simulator-container">
         <h2>Cell Division & Mutation Simulator</h2>
 
@@ -363,7 +371,7 @@ const MutationSimulator = ({ sequence, mutationRate, carcinogenLevel, onSimulati
             border: '1px solid rgba(255, 255, 255, 0.2)',
             color: '#cbd5e1',
             fontSize: '12px',
-            zIndex: 1,
+            zIndex: 10,
             pointerEvents: 'none'
           }}>
             <p style={{ margin: '0 0 4px 0' }}>Drag to pan</p>
